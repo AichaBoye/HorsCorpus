@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hors corpus</title>
 <meta name="claude:search" content="Site de présentation d'un projet de design fiction, avec une carte schématique des zones : une journée dans la vie d'une contributrice en 2041, payée pour que ses gestes nourrissent une intelligence artificielle. On lit l'histoire en sept moments, on essaie une petite démonstration de la jauge d'originalité, on découvre les références et on arrive au jeu en réalité virtuelle, jouable en ligne. Style carnet illustré, rose clair, avec un panneau d'accessibilité.">
 <meta name="description" content="HORS CORPUS : un projet de design prospectif. Valenciennes, 2041. Et si notre quotidien devenait une ressource économique pour l'intelligence artificielle ?">
@@ -306,6 +306,435 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
 .size input{flex:1;accent-color:var(--accent);height:44px}
 .size output{min-width:3.4rem;text-align:right;font-weight:700}
 .reset{margin-top:1.3rem;width:100%;min-height:46px;border-radius:10px;border:1.5px dashed var(--soft);background:none;color:var(--ink);font:600 .95rem var(--body);cursor:pointer}
+
+/* ============================================================
+   RESPONSIVE GLOBAL — adaptation écrans mobiles et tablettes
+   ============================================================ */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+img, svg, iframe, video, canvas {
+  max-width: 100%;
+}
+h1, h2, h3, p, li, dd, dt, blockquote, a, button {
+  overflow-wrap: break-word;
+}
+.wrap, .hero, .top {
+  width: 100%;
+}
+.band {
+  padding-inline: clamp(1rem, 5vw, 5rem);
+}
+.hero, .question .wrap, .paradox, .carte, .jeu-grid, .duo, .free,
+.diff li, .zone, .lab, .page, .obj, .ref, .res, .method li {
+  min-width: 0;
+}
+nav {
+  -webkit-overflow-scrolling: touch;
+}
+.game iframe {
+  max-width: none;
+}
+
+/* Tablettes */
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 9vw, 4.5rem);
+  }
+  .top {
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  .band {
+    padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  }
+}
+
+/* Mobiles et petites tablettes */
+@media (max-width: 760px) {
+  .band {
+    padding-block: 2.6rem;
+    padding-inline: max(1rem, env(safe-area-inset-left));
+  }
+
+  .top {
+    gap: .65rem;
+    padding: .55rem max(1rem, env(safe-area-inset-left));
+  }
+
+  .logo {
+    font-size: clamp(1.1rem, 5.5vw, 1.35rem);
+  }
+
+  nav {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+
+  nav ul {
+    justify-content: flex-start;
+  }
+
+  nav a {
+    padding: .55rem .65rem;
+    font-size: .9rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 2rem max(1rem, env(safe-area-inset-left)) 2.6rem;
+  }
+
+  .scene {
+    order: -1;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 14vw, 4rem);
+  }
+
+  .hero .lead {
+    max-width: 100%;
+    font-size: clamp(1.05rem, 4.5vw, 1.25rem);
+  }
+
+  .hero .sub {
+    max-width: 100%;
+  }
+
+  .btns {
+    gap: .65rem;
+  }
+
+  .question blockquote {
+    font-size: clamp(1.65rem, 8vw, 2.5rem);
+  }
+
+  .head {
+    align-items: flex-start;
+  }
+
+  .arrows {
+    align-self: flex-end;
+  }
+
+  .page {
+    flex-basis: min(92%, 430px);
+    padding: 1.35rem 1.2rem 1.2rem;
+  }
+
+  .story {
+    columns: 1;
+    column-gap: 0;
+  }
+
+  .lexique {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .duo {
+    grid-template-columns: 1fr;
+  }
+
+  .vs {
+    text-align: center;
+  }
+
+  .objets {
+    grid-template-columns: 1fr;
+  }
+
+  .carte {
+    grid-template-columns: 1fr;
+  }
+
+  .zone {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .zone .bar {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .free {
+    grid-template-columns: 1fr;
+  }
+
+  .diff li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .diff .k {
+    grid-column: 1 / -1;
+  }
+
+  .game {
+    aspect-ratio: 4 / 3;
+    min-height: 300px;
+  }
+
+  .game-bar {
+    align-items: flex-start;
+  }
+
+  .results {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding-inline: max(1rem, env(safe-area-inset-left));
+  }
+}
+
+/* Très petits écrans */
+@media (max-width: 480px) {
+  .a11y-btn {
+    padding: .4rem .7rem;
+    font-size: .85rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 15vw, 3.4rem);
+  }
+
+  .btns .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .page {
+    flex-basis: 100%;
+    transform: none !important;
+  }
+
+  .clock button {
+    font-size: .82rem;
+    padding-inline: .65rem;
+  }
+
+  .gestes {
+    grid-template-columns: 1fr;
+  }
+
+  .lab {
+    padding: 1rem;
+  }
+
+  .game {
+    aspect-ratio: 3 / 4;
+    min-height: 380px;
+    border-radius: 8px;
+  }
+
+  .game .poster {
+    padding: .9rem;
+  }
+
+  .game .poster h3 {
+    font-size: clamp(1.35rem, 7vw, 1.8rem);
+  }
+
+  .game-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .game-bar .ctrl {
+    width: 100%;
+  }
+
+  .game-bar .ctrl button {
+    flex: 1 1 100%;
+  }
+
+  .diff li {
+    grid-template-columns: 1fr;
+    gap: .2rem;
+  }
+
+  .diff .k,
+  .diff .a,
+  .diff .b {
+    grid-column: 1 / -1;
+  }
+
+  .method li {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .method li::before {
+    width: 2.35rem;
+    height: 2.35rem;
+    font-size: 1.1rem;
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .seg button {
+    width: 100%;
+  }
+
+  dialog {
+    width: calc(100vw - 1rem);
+    max-height: calc(100vh - 1rem);
+    border-radius: 14px;
+  }
+
+  .dlg {
+    padding: 1.1rem;
+  }
+}
+
+/* Téléphones en paysage */
+@media (max-height: 520px) and (orientation: landscape) {
+  .game {
+    aspect-ratio: 16 / 9;
+    min-height: 260px;
+  }
+}
+
+
+/* ============================================================
+   MENU RESPONSIVE
+   ============================================================ */
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .9rem var(--body);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.menu-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.menu-btn[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 8rem;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+    margin-left: auto;
+    order: 1;
+  }
+
+  .a11y-btn {
+    order: 2;
+    margin-left: 0;
+  }
+
+  nav {
+    display: none;
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: .15rem 0 0;
+    padding: .55rem 0 .25rem;
+    overflow: visible;
+    border-top: 1px solid var(--line);
+  }
+
+  nav.is-open {
+    display: block;
+  }
+
+  nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  nav li {
+    min-width: 0;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: .65rem .8rem;
+    border-radius: 10px;
+    white-space: normal;
+    line-height: 1.25;
+    background: color-mix(in srgb, var(--paper) 55%, transparent);
+  }
+}
+
+@media (max-width: 760px) {
+  .a11y-label {
+    display: none;
+  }
+
+  .a11y-btn {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-btn {
+    padding-inline: .7rem;
+  }
+
+  .menu-btn span {
+    display: none;
+  }
+
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  nav ul {
+    grid-template-columns: 1fr;
+  }
+
+  html {
+    scroll-padding-top: 7.25rem;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -314,7 +743,11 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
 <header>
   <div class="top">
     <a class="logo" href="#haut">Hors corpus <small>2041</small></a>
-    <nav aria-label="Sections du site">
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav id="site-nav" aria-label="Sections du site">
       <ul>
         <li><a href="#histoire">L'histoire</a></li>
         <li><a href="#monde">Le monde</a></li>
@@ -326,9 +759,9 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
         <li><a href="#references">Références</a></li>
       </ul>
     </nav>
-    <button class="a11y-btn" id="a11y-open" type="button" aria-haspopup="dialog">
+    <button class="a11y-btn" id="a11y-open" type="button" aria-haspopup="dialog" aria-label="Accessibilité">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5c2.6.9 5.3 1.3 8 1.3s5.4-.4 8-1.3M12 9.8v4.6M12 14.4l-3.2 6.1M12 14.4l3.2 6.1"/></svg>
-      Accessibilité
+      <span class="a11y-label">Accessibilité</span>
     </button>
   </div>
 </header>
@@ -338,8 +771,8 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
   <div>
     <p class="kicker">Un projet de design fiction</p>
     <h1 id="titre">Hors corpus</h1>
-    <p class="lead">Valenciennes, un jeudi d'octobre 2041. Une journée dans la vie de Marie, payée pour que ses gestes apprennent aux machines à être humaines.</p>
-    <p class="sub">Et si, demain, notre quotidien devenait une ressource économique&nbsp;? Ce site vous raconte l'histoire, le monde imaginé autour, puis vous invite à vivre une journée de Marie en réalité virtuelle.</p>
+    <p class="lead">Valenciennes, un jeudi d'octobre 2041. Marie est payée pour que ses gestes aident les machines à imiter l'humain.</p>
+    <p class="sub">Et si notre quotidien devenait, demain, une ressource économique&nbsp;? Ce site raconte son histoire et le monde qui l'entoure, puis vous invite à vivre une journée de Marie en réalité virtuelle.</p>
     <div class="btns">
       <a class="btn main" href="#histoire">Commencer la journée</a>
       <a class="btn ghost" href="#jeu">Jouer directement</a>
@@ -424,10 +857,10 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
     <div>
       <p class="hand">Le point de départ</p>
       <h2 id="q-t" class="sr">La question</h2>
-      <blockquote>Si demain notre humanité devient une ressource, aurons-nous encore le droit de simplement vivre&nbsp;?</blockquote>
+      <blockquote>Et si notre humanité devenait une ressource&nbsp;? Aurions-nous encore le droit de simplement vivre&nbsp;?</blockquote>
     </div>
     <div>
-      <p>Aujourd'hui, les intelligences artificielles apprennent grâce à nos images, nos vidéos et nos textes. HORS CORPUS imagine l'étape d'après&nbsp;: des machines si avancées qu'il leur faut autre chose, le réel lui-même. Nos gestes spontanés, nos petites maladresses, tout ce qu'elles ne savent pas encore imiter.</p>
+      <p>Aujourd'hui, les intelligences artificielles apprennent grâce à nos images, nos vidéos et nos textes. HORS CORPUS imagine l'étape suivante&nbsp;: des machines si avancées qu'elles ont besoin d'autre chose — le réel lui-même. Nos gestes spontanés, nos maladresses, tout ce qu'elles ne savent pas encore imiter.</p>
       <p style="margin:0">Dans ce monde, le travail a presque disparu. Pour vivre, on accepte d'être filmé, mesuré, enregistré.</p>
     </div>
   </div>
@@ -439,7 +872,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
       <div>
         <p class="hand">Une journée, sept moments</p>
         <h2 id="h-t">La journée de Marie</h2>
-        <p class="lead">Marie a 32 ans. Elle était comptable avant que les machines comptent mieux qu'elle. Suivez-la heure par heure.</p>
+        <p class="lead">Marie a 32 ans. Elle était comptable avant que les machines ne sachent mieux compter qu'elle. Suivez-la de moment en moment.</p>
       </div>
       <div class="arrows">
         <button type="button" id="prev" aria-label="Moment précédent">←</button>
@@ -468,7 +901,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
       <article class="page">
         <div class="hour">7 h 05</div>
         <h3>La mission</h3>
-        <p>Mission 278&nbsp;: produire une interaction non scénarisée avec un objet de l'espace public, à Anzin – Arenberg. Le centre-ville est gris foncé sur la carte, déjà trop filmé. Six kilomètres à pied, frais non remboursés.</p>
+        <p>Mission 278&nbsp;: produire une interaction non scénarisée avec un objet de l'espace public, à Anzin – Arenberg. Sur la carte, le centre-ville apparaît en gris foncé&nbsp;: il a déjà été trop filmé. Six kilomètres à pied, frais non remboursés.</p>
         <blockquote>«&nbsp;Refus autorisé&nbsp;: oui. Conséquence du refus&nbsp;: réduction du complément logement.&nbsp;»</blockquote>
         <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Récompense&nbsp;: 18 points. Données demandées&nbsp;: vidéo, mains, trajet, voix.</div></div>
       </article>
@@ -490,13 +923,13 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
         <div class="hour">13 h</div>
         <h3>Le vieux puits</h3>
         <p>À Arenberg, sous le chevalement de la mine, des centaines de gris se rassemblent. La Basly organise la grève&nbsp;: tous font le même geste, encore et encore, pour que leurs données ne valent plus rien. Puis, au second sifflet, Marie appuie sur le bouton HORS CORPUS.</p>
-        <blockquote>«&nbsp;Aujourd'hui, on ne va pas arrêter de monter. On va arrêter d'être nouveaux.&nbsp;»</blockquote>
+        <blockquote>«&nbsp;Aujourd'hui, on ne va pas arrêter de vivre. On va arrêter d'être nouveaux.&nbsp;»</blockquote>
         <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h10" stroke="currentColor" stroke-width="2"/></svg><div><b>Partout, à la même seconde</b>Interruption volontaire. Cette période ne pourra pas être valorisée.</div></div>
       </article>
       <article class="page">
         <div class="hour">Le soir</div>
         <h3>Le noir qui parle</h3>
-        <p>Dans le tram, le téléphone vibre. Marie a été payée pour avoir refusé. Le refus de 4&nbsp;312 personnes est devenu une donnée rare, parfaite pour apprendre à une machine à prévoir les grèves.</p>
+        <p>Dans le tram, le téléphone vibre. Marie a été payée pour avoir refusé. Les 4&nbsp;312 refus sont devenus une donnée rare, parfaite pour apprendre à une machine à prévoir les grèves.</p>
         <blockquote>Un trou, de la forme exacte de leur absence.</blockquote>
         <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Bravo, Marie. Récompense exceptionnelle&nbsp;: +212 points.</div></div>
       </article>
@@ -599,12 +1032,12 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
   <div class="wrap">
     <p class="hand">Petit lexique de 2041</p>
     <h2 id="m-t">Le monde de Marie, en six mots</h2>
-    <p class="lead">Pas besoin de tout retenir. Voici les pièces du système, expliquées simplement.</p>
+    <p class="lead">Six mots suffisent pour entrer dans ce monde. Voici les pièces du système, expliquées simplement.</p>
     <dl class="lexique">
       <div class="term"><dt>La Compagnie du Réel</dt><dd>L'entreprise qui achète le réel. Elle paie les habitants pour récolter leurs gestes et entraîner ses intelligences artificielles.</dd></div>
       <div class="term"><dt>LA VEINE</dt><dd>L'application des contributeurs. On y reçoit ses missions, on voit ses gains, sa jauge, ses pénalités et la carte des zones à filmer.</dd></div>
       <div class="term"><dt>Le gilet Corpus</dt><dd>Une caméra sur le côté, des bracelets et des capteurs aux bras, aux coudes, aux genoux et sur la tête. Il enregistre chaque mouvement.</dd></div>
-      <div class="term"><dt>Le revenu de contribution</dt><dd><span class="big">930&nbsp;€</span>par mois, si l'on fait assez de points. Sinon, la somme baisse un peu chaque semaine, sans bruit&nbsp;: −14,80&nbsp;€.</dd></div>
+      <div class="term"><dt>Le revenu de contribution</dt><dd><span class="big">930&nbsp;€</span>par mois, si l'on fait assez de points. Sinon, la somme baisse un peu chaque semaine, sans bruit — par exemple, −14,80&nbsp;€.</dd></div>
       <div class="term"><dt>La demi-vie de l'originalité</dt><dd>Une jauge qui mesure la rareté de vos gestes. Plus un geste a déjà été filmé, moins il vaut. Ahmed est descendu à 3&nbsp;%.</dd></div>
       <div class="term"><dt>Le bouton HORS CORPUS</dt><dd>Un gros bouton de machine sur le gilet. Il coupe la captation. C'est la seule façon de reprendre son corps… pour un moment.</dd></div>
     </dl>
@@ -671,7 +1104,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
         <ul class="zones">
           <li class="zone"><strong>Centre de Valenciennes</strong><div class="bar" aria-hidden="true"><i style="width:3%"></i></div><span class="val">0&nbsp;€/h</span><small>Zone saturée. La Place d'Armes a été filmée des milliers de fois.</small></li>
           <li class="zone"><strong>Anzin</strong><div class="bar" aria-hidden="true"><i style="width:68%"></i></div><span class="val">+8,50&nbsp;€/h</span><small>Peu documentée. On y envoie Marie pour sa mission.</small></li>
-          <li class="zone"><strong>Forêt d'Arenberg</strong><div class="bar" aria-hidden="true"><i style="width:96%"></i></div><span class="val">+12,00&nbsp;€/h</span><small>Réserve encore sauvage, la plus recherchée.</small></li>
+          <li class="zone"><strong>Forêt d'Arenberg</strong><div class="bar" aria-hidden="true"><i style="width:96%"></i></div><span class="val">+12,00&nbsp;€/h</span><small>La zone la plus recherchée, encore préservée.</small></li>
           <li class="zone"><strong>Chevalement d'Arenberg, écoles, commerces opaques</strong><div class="bar" aria-hidden="true"><i class="hatch"></i></div><span class="val">Interdit</span><small>Patrimoine classé, zones enfants et boutiques «&nbsp;au rond noir&nbsp;»&nbsp;: la caméra doit s'éteindre.</small></li>
       </ul>
       </div>
@@ -685,9 +1118,9 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
     <div>
       <p class="hand">À vous d'essayer</p>
       <h2 id="p-t">Le paradoxe de l'originalité</h2>
-      <p class="lead">Dans ce monde, on vous paie pour être surprenante. Mais chaque surprise enregistrée apprend à la machine à vous imiter.</p>
+      <p class="lead">Dans ce monde, on vous paie pour être imprévisible. Mais chaque surprise enregistrée apprend à la machine à vous imiter.</p>
       <p>Faites un geste. Puis refaites-le. Regardez ce qu'il vaut la deuxième fois. C'est la «&nbsp;demi-vie&nbsp;»&nbsp;: à chaque répétition, un geste perd la moitié de sa valeur.</p>
-      <p>Et quand vous en avez assez, appuyez sur le bouton. Vous verrez ce qui arrive à Marie à la fin de l'histoire.</p>
+      <p>Et quand vous en avez assez, appuyez sur le bouton. Vous reproduirez le geste de Marie à la fin de l'histoire.</p>
     </div>
     <div class="lab" aria-labelledby="lab-t">
       <div class="lab-top"><span id="lab-t">Gilet Corpus n°&nbsp;0873</span><span class="rec" id="rec"><i aria-hidden="true"></i><span id="rec-t">Captation en cours</span></span></div>
@@ -709,8 +1142,8 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
       <article>
         <span class="plaque">4127</span>
         <h3>La lampe du mineur</h3>
-        <p>À la lampisterie, chaque mineur échangeait un jeton à son numéro contre sa lampe. Le soir, on comptait les lampes rendues pour savoir qui était remonté du fond.</p>
-        <p>En 1884, à Anzin, les mineurs font grève pendant 56 jours. Émile Basly, qui avait fondé leur syndicat l'année d'avant, devient une figure de la lutte ouvrière.</p>
+        <p>À la lampisterie, chaque mineur échangeait un jeton portant son numéro contre sa lampe. Le soir, on comptait les lampes rendues pour savoir qui était remonté du fond.</p>
+        <p>En 1884, à Anzin, les mineurs font grève pendant 56 jours. Émile Basly, qui avait fondé leur syndicat l'année précédente, devient une figure de la lutte ouvrière.</p>
       </article>
       <div class="vs" aria-hidden="true">devient</div>
       <article>
@@ -727,7 +1160,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
   <div class="wrap">
     <p class="hand">Rendre le futur concret</p>
     <h2 id="o-t">Les objets du projet</h2>
-    <p class="lead">Un design fiction se touche. Pour que ce monde existe vraiment, j'ai fabriqué ses objets.</p>
+    <p class="lead">Un projet de design fiction se comprend aussi par ses objets. Pour rendre ce monde tangible, j'ai fabriqué les siens.</p>
     <div class="objets">
       <article class="obj">
         <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="62" y="108" width="76" height="14" rx="2" fill="#c9a27a"/><circle cx="100" cy="68" r="44" fill="#d9b48a" stroke="#8a6a44" stroke-width="2" stroke-dasharray="5 3"/><circle cx="100" cy="68" r="22" fill="#fff"/><circle cx="104" cy="70" r="10" fill="var(--accent)"/><circle cx="104" cy="70" r="4" fill="#1d1218"/></svg>
@@ -763,7 +1196,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
   <div class="wrap">
     <p class="hand" style="color:var(--brass-bg)">La fin du site, le début du jeu</p>
     <h2 id="j-t">À votre tour, enfilez le gilet</h2>
-    <p class="lead">Pour ce projet de design fiction, j'ai créé un projet de réalité virtuelle, réalisé sous Unity&nbsp;: <strong>Un jeudi d'octobre 2041</strong>. Vous y êtes Marie, matricule 0873, le temps d'une autre journée. Pas besoin de casque&nbsp;: le jeu se joue directement sur votre écran.</p>
+    <p class="lead">Dans le cadre de ce projet, j'ai conçu une expérience de réalité virtuelle sous Unity&nbsp;: <strong>Un jeudi d'octobre 2041</strong>. Vous y êtes Marie, matricule 0873, le temps d'une autre journée. Pas besoin de casque&nbsp;: le jeu se joue directement sur votre écran.</p>
 
     <!-- JEU : colle le lien du jeu en ligne dans GAME_URL, tout en bas du fichier (dans le script). -->
     <div class="game-wrap" id="game-wrap">
@@ -789,7 +1222,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
     </div>
     </div>
 
-    <p class="quote">«&nbsp;Marie. Si vous appuyez, je vous vois plus. … Faites ce que vous voulez. C'est vous qui avez un corps.&nbsp;» Le Lampiste</p>
+    <p class="quote">«&nbsp;Marie. Si vous appuyez, je ne vous vois plus. … Faites ce que vous voulez. C'est vous qui avez un corps.&nbsp;» Le Lampiste</p>
 
     <h3 style="margin-top:2.5rem">Une liberté surveillée</h3>
     <p>Le jeu vous laisse faire certains choix, mais pas tous. Comme Marie, vous avez un peu de liberté à l'intérieur d'un système qui décide du reste.</p>
@@ -811,7 +1244,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
         </ul>
       </div>
     </div>
-    <p style="margin-top:1.4rem">Dans le jeu, le Lampiste est matérialisé&nbsp;: on le voit, intégré au gilet de Marie. Il est là pour donner ce sentiment d'être suivie, accompagnée et surveillée, et pour donner un visage à l'IA.</p>
+    <p style="margin-top:1.4rem">Dans le jeu, le Lampiste est matérialisé&nbsp;: on le voit, intégré au gilet de Marie. Il donne un visage à l'IA et nourrit le sentiment d'être suivie, accompagnée et surveillée.</p>
 
     <h3 style="margin-top:2.5rem">La nouvelle et le jeu&nbsp;: deux journées différentes</h3>
     <ul class="diff">
@@ -842,7 +1275,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
       <div>
         <h3>Écran ou casque&nbsp;?</h3>
         <p>Le casque de réalité virtuelle n'est pas obligatoire. Vous pouvez vivre toute la journée de Marie depuis votre ordinateur.</p>
-        <p class="tip">Une petite note honnête&nbsp;: j'ai essayé de vivre l'expérience avec un casque, grâce à Meta Horizon Link, mais le logiciel a refusé mon ordinateur. Je n'ai donc pas pu vérifier moi-même le jeu avec un vrai casque.</p>
+        <p class="tip">Une petite note honnête&nbsp;: j'ai essayé de vivre l'expérience avec un casque, grâce à Meta Horizon Link, mais le logiciel n'était pas compatible avec mon ordinateur. Je n'ai donc pas pu vérifier moi-même le jeu avec un vrai casque.</p>
       </div>
     </div>
   </div>
@@ -852,7 +1285,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
   <div class="wrap">
     <p class="hand">Comment ce projet a été construit</p>
     <h2 id="d-t">La démarche du projet</h2>
-    <p class="lead">HORS CORPUS est un projet de design prospectif. Le but n'est pas de prédire l'avenir, mais de fabriquer un futur assez concret pour qu'on puisse en discuter.</p>
+    <p class="lead">HORS CORPUS est un projet de design prospectif. Il ne cherche pas à prédire l'avenir, mais à fabriquer un futur assez concret pour qu'on puisse en débattre.</p>
 
     <h3 style="margin-top:2rem">Les objectifs</h3>
     <ul class="obj-list">
@@ -864,7 +1297,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
     <h3 style="margin-top:2.6rem">La méthode, étape par étape</h3>
     <ol class="method">
       <li><div><b>Une question de départ</b><span>Et si l'IA avait tellement besoin de données humaines que notre quotidien devenait une ressource économique&nbsp;?</span></div></li>
-      <li><div><b>La recherche</b><span>Des projets de design fiction sur l'IA, comme utop/dystop(IA), l'histoire de la mine (lampisterie, grève d'Anzin, Arenberg) et des œuvres en réalité virtuelle. Toutes les sources sont dans les références, plus bas.</span></div></li>
+      <li><div><b>La recherche</b><span>Je me suis appuyée sur des projets de design fiction consacrés à l'IA, sur l'histoire de la mine — lampisterie, grève d'Anzin, Arenberg — et sur des œuvres de réalité virtuelle. Toutes les sources sont dans les références, plus bas.</span></div></li>
       <li><div><b>Construire le monde</b><span>Inventer ses règles&nbsp;: la Compagnie du Réel, le revenu de contribution, la jauge de demi-vie de l'originalité, les zones saturées et interdites.</span></div></li>
       <li><div><b>Écrire le récit</b><span>La nouvelle HORS CORPUS&nbsp;: une journée de Marie, ses rencontres, la grève et le paradoxe final.</span></div></li>
       <li><div><b>Matérialiser</b><span>La maquette en carton de la lampe-œil, le gilet Corpus, l'application LA VEINE et la carte officielle du Valenciennois.</span></div></li>
@@ -897,7 +1330,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
         <article class="ref">
           <p class="meta">Design fiction · Studio Design Friction et Stereolux (Laboratoire Arts &amp; Technologies), Nantes · 2017-2018</p>
           <h3>utop/dystop(IA)</h3>
-          <p>Une série de scénarios de design fiction qui imaginent l'intelligence artificielle dans la vie de tous les jours, pour en débattre les enjeux économiques, sociaux et culturels. Le projet a donné un livre numérique, une vidéo et des modèles pour écrire ses propres scénarios.</p>
+          <p>Une série de scénarios de design fiction qui imaginent l'intelligence artificielle dans la vie de tous les jours, pour en débattre les enjeux économiques, sociaux et culturels. Le projet a donné lieu à un livre numérique, une vidéo et des modèles pour écrire ses propres scénarios.</p>
           <p class="why">ce que j'en retiens&nbsp;: parler de l'IA à l'échelle du quotidien, avec des objets et des récits qui ouvrent le débat</p>
           <a href="http://design-friction.com/utopdystopia/" target="_blank" rel="noopener">Voir le projet ↗</a>
         </article>
@@ -917,7 +1350,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
         <article class="ref">
           <p class="meta">Expérience en réalité virtuelle · collectif INVIVO, réalisation Julien Dubuc · 2021</p>
           <h3>Les Aveugles</h3>
-          <p>D'après la pièce de Maurice Maeterlinck. Douze aveugles attendent leur guide dans une forêt, sous un ciel étoilé, et essaient de se comprendre.</p>
+          <p>Adaptée de la pièce de Maurice Maeterlinck, l'expérience met en scène douze aveugles qui attendent leur guide dans une forêt, sous un ciel étoilé, et essaient de se comprendre.</p>
           <p class="why">ce que j'en retiens&nbsp;: un monde que l'on habite plutôt qu'un film que l'on regarde</p>
           <a href="https://www.unifrance.org/film/55556/les-aveugles" target="_blank" rel="noopener">Fiche de l'œuvre ↗</a>
         </article>
@@ -931,7 +1364,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
         <article class="ref">
           <p class="meta">Pratique minière · XIX<sup>e</sup>-XX<sup>e</sup> siècles</p>
           <h3>La lampisterie et le jeton</h3>
-          <p>Avant de descendre, chaque mineur échangeait un jeton à son numéro contre sa lampe. Le soir, il la rendait et reprenait son jeton. On savait ainsi qui était au fond et qui était remonté.</p>
+          <p>Avant de descendre, chaque mineur échangeait un jeton portant son numéro contre sa lampe. Le soir, il la rendait et reprenait son jeton. On savait ainsi qui était au fond et qui était remonté.</p>
           <p class="why">dans le projet&nbsp;: la lampe-œil, le matricule 0873, le nom du Lampiste et le geste «&nbsp;main sur le cœur, comme le jeton&nbsp;»</p>
         </article>
         <article class="ref">
@@ -1158,5 +1591,53 @@ document.getElementById('game-full').addEventListener('click',()=>{
 });
 }
 </script>
+
+<script>
+(function () {
+  const header = document.querySelector('header');
+  const menuBtn = document.getElementById('menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (!header || !menuBtn || !nav) return;
+
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    nav.classList.toggle('is-open', open);
+  }
+
+  function syncScrollOffset() {
+    const h = Math.ceil(header.getBoundingClientRect().height);
+    document.documentElement.style.scrollPaddingTop = (h + 14) + 'px';
+  }
+
+  menuBtn.addEventListener('click', function () {
+    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav.addEventListener('click', function (event) {
+    if (event.target.closest('a')) setMenu(false);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!nav.contains(event.target) && !menuBtn.contains(event.target)) setMenu(false);
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 860) setMenu(false);
+    syncScrollOffset();
+  });
+
+  window.addEventListener('load', syncScrollOffset);
+  syncScrollOffset();
+})();
+</script>
+
 </body>
 </html>
