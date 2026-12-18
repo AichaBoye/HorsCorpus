@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hors corpus</title>
+<meta name="claude:search" content="Site de présentation d'un projet de design fiction, avec une carte schématique des zones : une journée dans la vie d'une contributrice en 2041, payée pour que ses gestes nourrissent une intelligence artificielle. On lit l'histoire en sept moments, on essaie une petite démonstration de la jauge d'originalité, on découvre les références et on arrive au jeu en réalité virtuelle, jouable en ligne. Style carnet illustré, rose clair, avec un panneau d'accessibilité.">
+<meta name="description" content="HORS CORPUS : un projet de design prospectif. Valenciennes, 2041. Et si notre quotidien devenait une ressource économique pour l'intelligence artificielle ?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:ital,wght@0,400;0,600;0,700;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/index.css">
+<style>
+:root{
+  color-scheme:light dark;
+  --scale:1;
+  --bg:light-dark(#fbe3e8,#24161d);
+  --paper:light-dark(#fff7f5,#311f28);
+  --lilac:light-dark(#ece0f6,#2c2236);
+  --ink:light-dark(#2a1820,#f9e9ee);
+  --soft:light-dark(#6a4a57,#d8bcc8);
+  --plum:light-dark(#6b2a4a,#f3a9c4);
+  --accent:light-dark(#c2185b,#ff8db5);
+  --brass:light-dark(#8a5d14,#e6be6c);
+  --brass-bg:light-dark(#e9c879,#6b4c17);
+  --line:light-dark(#e7b9c6,#5a3a4a);
+  --grey:light-dark(#9b8f97,#7d7179);
+  --flame:#ffc94a;
+  --body:'Karla',system-ui,sans-serif;
+  --title:'Gloock',Georgia,serif;
+  --hand:'Caveat','Segoe Print',cursive;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
+:root[data-contrast=high]{
+  --bg:light-dark(#ffffff,#000000);--paper:light-dark(#ffffff,#000000);--lilac:light-dark(#ffffff,#000000);
+  --ink:light-dark(#000000,#ffffff);--soft:light-dark(#000000,#ffffff);--plum:light-dark(#000000,#ffffff);
+  --accent:light-dark(#9b0040,#ffd0e2);--brass:light-dark(#5a3a00,#ffe08a);--line:light-dark(#000000,#ffffff);
+}
+:root[data-contrast=high] body{background-image:none}
+:root[data-contrast=high] .card,:root[data-contrast=high] .notif,:root[data-contrast=high] .term{border:2px solid var(--ink)}
+:root[data-font=hyper]{--body:'Atkinson Hyperlegible',system-ui,sans-serif;--title:'Atkinson Hyperlegible',system-ui,sans-serif;--hand:'Atkinson Hyperlegible',sans-serif}
+:root[data-font=dys]{--body:'OpenDyslexic','Atkinson Hyperlegible',sans-serif;--title:'OpenDyslexic','Atkinson Hyperlegible',sans-serif;--hand:'OpenDyslexic',sans-serif}
+:root[data-spacing=wide] body{line-height:1.95;letter-spacing:.035em;word-spacing:.12em}
+:root[data-spacing=wide] p{margin-bottom:1.3em}
+:root[data-motion=off] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(100% * var(--scale));scroll-behavior:smooth;scroll-padding-top:5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 var(--body);overflow-x:clip;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,svg{max-width:100%}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.08;margin:0 0 .5em;color:var(--ink)}
+h2{font-size:clamp(2rem,4.4vw,3rem)}
+h3{font-size:1.45rem}
+p{margin:0 0 1em;max-width:66ch}
+.hand{font-family:var(--hand);font-size:1.55rem;line-height:1.1;color:var(--plum)}
+.band{padding-block:clamp(3rem,7vw,6rem);padding-inline:max(5vw,1rem)}
+.wrap{max-width:1180px;margin-inline:auto}
+.lead{font-size:1.2rem;color:var(--soft)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.8rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* en-tête */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:1rem;max-width:1180px;margin:auto;padding:.55rem max(5vw,1rem)}
+.logo{font-family:var(--title);font-size:1.35rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo small{font-family:var(--hand);font-size:1.15rem;color:var(--accent);margin-left:.35rem}
+nav{flex:1;overflow-x:auto;scrollbar-width:none}
+nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;justify-content:center}
+nav a{display:block;padding:.6rem .7rem;color:var(--ink);text-decoration:none;border-radius:99px;white-space:nowrap;font-weight:600;font-size:.95rem}
+nav a:hover{background:var(--paper)}
+.a11y-btn{display:flex;align-items:center;gap:.45rem;min-height:44px;padding:.4rem .95rem;border-radius:99px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:600 .95rem var(--body);cursor:pointer;white-space:nowrap}
+.a11y-btn:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:860px){.top{flex-wrap:wrap}nav{order:3;flex-basis:100%}nav ul{justify-content:flex-start}.a11y-btn{margin-left:auto}}
+
+/* héro */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:1180px;margin:auto;padding:clamp(2rem,5vw,4.5rem) max(5vw,1rem) clamp(2.5rem,5vw,4rem)}
+.kicker{font-family:var(--hand);font-size:1.6rem;color:var(--accent);margin:0 0 .3rem;transform:rotate(-2deg);display:inline-block}
+.hero h1{font-size:clamp(3rem,7.5vw,5.4rem);letter-spacing:-.01em;margin-bottom:.25em}
+.hero .lead{font-size:clamp(1.1rem,1.8vw,1.3rem);max-width:34ch;color:var(--ink)}
+.hero .sub{color:var(--soft);max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.7rem 1.35rem;border-radius:99px;font:700 1rem var(--body);text-decoration:none;cursor:pointer;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--paper)}
+.scene{position:relative}
+.scene svg{display:block;width:100%;height:auto}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.scene{order:-1;max-width:520px;margin-inline:auto}}
+
+/* question */
+.question{background:var(--plum);color:var(--bg)}
+.question .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:end}
+.question blockquote{margin:0;font-family:var(--title);font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.12}
+.question p{color:color-mix(in srgb,var(--bg) 88%,var(--plum))}
+.question .hand{color:var(--brass-bg)}
+:root[data-contrast=high] .question{background:var(--ink)}
+@media (max-width:760px){.question .wrap{grid-template-columns:1fr}}
+
+/* carnet */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.8rem}
+.head p{margin:0}
+.arrows{display:flex;gap:.5rem}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+.clock{display:flex;gap:0;margin:0 0 1.2rem;padding:0;list-style:none;overflow-x:auto;border-top:2px solid var(--ink)}
+.clock li{flex:1 0 auto}
+.clock button{display:block;width:100%;min-height:44px;padding:.55rem .8rem .3rem;background:none;border:0;border-left:1px dashed var(--line);color:var(--soft);font:600 .9rem var(--body);text-align:left;cursor:pointer;white-space:nowrap}
+.clock li:first-child button{border-left:0}
+.clock button[aria-current=true]{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.carnet{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1.4rem;scrollbar-color:var(--line) transparent}
+.page{flex:0 0 min(88%,430px);scroll-snap-align:start;background:var(--paper);border-radius:6px;padding:1.6rem 1.5rem 1.4rem;box-shadow:0 1px 0 var(--line),6px 8px 0 color-mix(in srgb,var(--plum) 14%,transparent);position:relative;display:flex;flex-direction:column}
+.page:nth-child(odd){transform:rotate(-.6deg)}
+.page:nth-child(even){transform:rotate(.5deg)}
+.page::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:color-mix(in srgb,var(--accent) 22%,transparent);transform:rotate(-3deg)}
+.hour{font-family:var(--title);font-size:2.6rem;color:var(--brass);line-height:1;margin-bottom:.2rem}
+.page h3{margin-bottom:.6rem}
+.page blockquote{margin:.2rem 0 1rem;padding-left:.9rem;border-left:2px solid var(--accent);font-style:italic;color:var(--plum)}
+.notif{margin-top:auto;display:flex;gap:.65rem;align-items:flex-start;background:var(--bg);border-radius:14px;padding:.7rem .85rem;font-size:.95rem;line-height:1.4}
+.notif svg{flex:none;margin-top:.15rem}
+.notif b{display:block;font-size:.85rem;color:var(--soft);font-weight:600}
+details.full{margin-top:2rem;background:var(--paper);border-radius:6px;padding:0 1.4rem;border:1px solid var(--line)}
+details.full summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;font-size:1.05rem}
+details.full[open]{padding-bottom:1.4rem}
+.story{columns:2 32ch;column-gap:3rem;font-size:1rem}
+.story h4{font-family:var(--title);font-weight:400;font-size:1.3rem;margin:1.2rem 0 .4rem;break-after:avoid}
+.story p{max-width:none}
+
+/* monde */
+.monde{background:var(--paper)}
+.lexique{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.5rem 2.2rem;margin:2rem 0 0;padding:0}
+.term dt{font-family:var(--title);font-size:1.35rem;margin-bottom:.3rem}
+.term dd{margin:0;color:var(--soft)}
+.term{border-top:1.5px solid var(--ink);padding-top:.9rem}
+.big{font-family:var(--title);font-size:2.2rem;color:var(--accent);display:block;line-height:1.1}
+
+/* paradoxe */
+.paradox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.lab{background:var(--bg);border-radius:20px;padding:clamp(1.1rem,3vw,1.8rem);border:1.5px solid var(--line)}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;font-weight:600}
+.rec{display:inline-flex;align-items:center;gap:.4rem;color:var(--accent)}
+.rec i{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:blink 1.4s infinite}
+.rec.off{color:var(--soft)}.rec.off i{background:var(--grey);animation:none}
+@keyframes blink{50%{opacity:.2}}
+.gestes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.gestes button{min-height:64px;padding:.6rem .8rem;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:600 .98rem/1.25 var(--body);text-align:left;cursor:pointer}
+.gestes button span{display:block;font-weight:400;color:var(--soft);font-size:.88rem;margin-top:.2rem}
+.gestes button:hover:not(:disabled){background:var(--lilac)}
+.gestes button:disabled{opacity:.45;cursor:not-allowed}
+.meter{margin:1.1rem 0 .3rem}
+.meter label,.meter .lbl{display:flex;justify-content:space-between;font-size:.92rem;font-weight:600;margin-bottom:.25rem}
+.track{height:14px;border-radius:99px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .5s}
+.fill.m{background:var(--grey)}
+.log{min-height:4.2em;margin:.9rem 0 1rem;font-size:.98rem;padding:.7rem .9rem;border-radius:12px;background:var(--paper)}
+.hc-btn{width:100%;min-height:56px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:700 1.1rem var(--body);letter-spacing:.02em;cursor:pointer;box-shadow:0 5px 0 var(--accent)}
+.hc-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accent)}
+@media (max-width:820px){.paradox{grid-template-columns:1fr}}
+@media (max-width:420px){.gestes{grid-template-columns:1fr}}
+
+/* carte */
+.zones{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1rem}
+.zone{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) minmax(0,9rem);gap:.3rem 1.2rem;align-items:center}
+.zone strong{font-weight:700}
+.zone .bar{height:26px;border-radius:4px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.zone .bar i{display:block;height:100%;background:var(--plum)}
+.zone .bar i.hatch{background:repeating-linear-gradient(-45deg,var(--soft) 0 3px,transparent 3px 9px);width:100%}
+.zone .val{font-weight:700;color:var(--plum)}
+.zone small{grid-column:1/-1;color:var(--soft);font-size:.92rem;margin-top:-.2rem}
+@media (max-width:640px){.zone{grid-template-columns:minmax(0,1fr) auto}.zone .bar{grid-column:1/-1;order:3}}
+.src{font-size:.88rem;color:var(--soft);margin-top:1rem}
+
+.carte{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start;margin-top:1.5rem}
+.map{background:var(--bg);border-radius:6px;padding:.6rem;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+.map figcaption{font-size:.88rem;color:var(--soft);padding:.4rem .3rem 0}
+.carte .zones{margin-top:0}
+.carte .zone{grid-template-columns:minmax(0,1fr) auto}
+.carte .zone .bar{grid-column:1/-1;order:3}
+@media (max-width:820px){.carte{grid-template-columns:1fr}}
+
+/* lampes */
+.lampes{background:var(--lilac)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:stretch;margin-top:2rem}
+.duo article{background:var(--paper);border-radius:6px;padding:1.5rem}
+.plaque{display:inline-block;font-family:var(--title);font-size:1.6rem;background:var(--brass-bg);color:#2a1a08;padding:.15rem .9rem;border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);margin-bottom:.8rem}
+.vs{align-self:center;font-family:var(--hand);font-size:2rem;color:var(--plum)}
+.duo h3{font-size:1.35rem}
+.duo p:last-child{margin:0}
+@media (max-width:760px){.duo{grid-template-columns:1fr}.vs{text-align:center}}
+
+/* objets */
+.objets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.4rem;margin-top:2rem}
+.obj{background:var(--paper);border-radius:6px;padding:1.3rem;display:flex;flex-direction:column}
+.obj svg{width:100%;height:150px;margin-bottom:.8rem;background:var(--bg);border-radius:4px}
+.obj h3{font-size:1.3rem;margin-bottom:.35rem}
+.obj p{color:var(--soft);font-size:.98rem}
+.obj .more{margin-top:auto;font-weight:700}
+.tag{display:inline-block;font-size:.82rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:var(--lilac);color:var(--plum);margin-bottom:.5rem;align-self:flex-start}
+
+/* jeu */
+.jeu{background:var(--ink);color:var(--bg)}
+.jeu h2,.jeu h3{color:var(--bg)}
+.jeu .lead,.jeu p{color:color-mix(in srgb,var(--bg) 85%,var(--ink))}
+.jeu a{color:var(--plum);color:light-dark(#ffb3cd,#8a1a48)}
+.jeu-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);margin-top:2rem;align-items:start}
+.voix{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.55rem}
+.voix li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.55rem 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink))}
+.voix .v{font-size:.9rem;font-weight:700;padding:.1rem .6rem;border-radius:99px;background:color-mix(in srgb,var(--bg) 15%,var(--ink))}
+.voix .v.ia{background:var(--accent);color:#fff}
+.tip{margin-top:1.4rem;padding:1rem 1.1rem;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--bg) 40%,var(--ink))}
+@media (max-width:860px){.jeu-grid{grid-template-columns:1fr}}
+
+.diff{margin:2rem 0 0;padding:0;list-style:none;border-top:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink))}
+.diff li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) minmax(0,1fr);gap:.4rem 1.5rem;padding:.85rem 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 22%,var(--ink))}
+.diff .k{font-family:var(--title);font-size:1.15rem;color:var(--bg)}
+.diff .a{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.diff .b{color:var(--bg)}
+.diff .h{font-weight:700;font-size:.9rem}
+.diff .h .a,.diff .h .b{color:var(--brass-bg)}
+.quote{font-family:var(--hand);font-size:1.6rem;line-height:1.2;color:var(--brass-bg);max-width:44ch;margin:1.2rem 0 0}
+@media (max-width:700px){.diff li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.diff .k{grid-column:1/-1}.diff .h .k{display:none}}
+
+.game{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1a1016 radial-gradient(circle at 50% 40%,#6b2d4a 0,#1a1016 72%);border:1.5px solid #b07890;margin-top:2rem}
+.game iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.game .poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.2rem;color:#f9e2ea}
+.game .poster h3{color:#f9e2ea;font-size:clamp(1.6rem,3.5vw,2.4rem);margin-bottom:.3rem}
+.game .poster p{color:#f3cfdc!important;margin:0 auto 1.1rem;max-width:38ch}
+.game .poster .btns{justify-content:center;margin-top:0}
+.game .btn.main{background:#f9e2ea;color:#2a1820;border-color:#f9e2ea}
+.game .btn.main:hover{background:#ff8db5;border-color:#ff8db5}
+.game .btn.ghost{color:#f9e2ea;border-color:#f9e2ea}
+.game .btn[aria-disabled=true]{opacity:.7;cursor:not-allowed}
+.game .btn[hidden]{display:none}
+.game-bar{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;margin-top:.8rem;font-size:.95rem}
+.ctrl{display:flex;flex-wrap:wrap;gap:.5rem}.ctrl[hidden]{display:none}
+.game .paused{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#1a1016;color:#f9e2ea}
+.game .paused p{color:#f3cfdc!important;margin:.4rem auto 1rem;max-width:36ch}
+.game-wrap:fullscreen{display:flex;flex-direction:column;background:#120b10;padding:0 0 .6rem}
+.game-wrap:fullscreen .game{flex:1;aspect-ratio:auto;margin:0;border-radius:0;border:0}
+.game-wrap:fullscreen .game-bar{padding:0 1rem;color:#f9e2ea}
+.game-wrap:fullscreen .game-bar button{border-color:#f9e2ea;color:#f9e2ea}
+.game-bar button{min-height:44px;padding:.4rem 1rem;border-radius:99px;border:1.5px solid var(--bg);background:none;color:var(--bg);font:600 .95rem var(--body);cursor:pointer}
+.free{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-top:1.2rem}
+.free > div{border-radius:10px;padding:1.2rem 1.3rem;background:color-mix(in srgb,var(--bg) 9%,var(--ink))}
+.free h4{font-family:var(--title);font-weight:400;font-size:1.3rem;margin:0 0 .6rem;color:var(--bg)}
+.free ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem;color:color-mix(in srgb,var(--bg) 85%,var(--ink))}
+@media (max-width:700px){.free{grid-template-columns:1fr}}
+
+/* références */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.4rem;margin-top:2rem}
+.ref{border-top:1.5px solid var(--ink);padding-top:1rem}
+.ref .meta{font-size:.92rem;color:var(--soft);margin-bottom:.5rem}
+.ref h3{font-size:1.35rem;margin-bottom:.3rem}
+.ref .why{font-family:var(--hand);font-size:1.35rem;color:var(--plum);line-height:1.15}
+
+.obj-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.2rem 2rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.obj-list li{border-top:1.5px solid var(--ink);padding-top:.8rem}
+.obj-list b{display:block;font-family:var(--title);font-weight:400;font-size:1.3rem;margin-bottom:.25rem}
+.obj-list span{color:var(--soft)}
+.method{counter-reset:m;list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:0}
+.method li{counter-increment:m;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:.9rem 0;border-bottom:1px dashed var(--line);position:relative}
+.method li::before{content:counter(m);width:2.6rem;height:2.6rem;border-radius:50%;background:var(--plum);color:var(--bg);font-family:var(--title);font-size:1.25rem;display:grid;place-items:center}
+.method b{display:block;font-size:1.08rem}
+.method span{color:var(--soft)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin-top:1.4rem}
+.res{background:var(--paper);border-radius:6px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.3rem}
+.res b{font-family:var(--title);font-weight:400;font-size:1.2rem}
+.res span{color:var(--soft);font-size:.96rem}
+.res a{margin-top:auto;font-weight:700}
+.res .tag{margin:0}
+.res .tag.todo{background:var(--bg);color:var(--soft)}
+.refs-group{margin-top:2.6rem}
+.refs-group > h3{font-size:1.6rem;margin-bottom:0}
+.ref a{font-weight:700}
+footer{background:var(--plum);color:var(--bg);padding:2.5rem max(5vw,1rem)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:end}
+footer p{margin:0;color:color-mix(in srgb,var(--bg) 85%,var(--plum))}
+footer a{color:var(--bg)}
+footer .end{font-family:var(--title);font-size:1.8rem;color:var(--bg)}
+:root[data-contrast=high] footer{background:var(--ink)}
+
+/* panneau accessibilité */
+dialog{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 2rem));max-height:calc(100vh - 2rem);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(40,10,25,.35)}
+dialog::backdrop{background:rgba(40,15,28,.45)}
+.dlg{padding:1.4rem 1.4rem 1.2rem}
+.dlg-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.dlg-top h2{font-size:1.6rem;margin:0}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:1.4rem;cursor:pointer}
+fieldset{border:0;padding:0;margin:1.1rem 0 0}
+legend{font-weight:700;margin-bottom:.45rem;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg button{flex:1 1 auto;min-height:44px;padding:.45rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 .95rem var(--body);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.size{display:flex;align-items:center;gap:.6rem}
+.size button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 1.1rem var(--body);cursor:pointer}
+.size input{flex:1;accent-color:var(--accent);height:44px}
+.size output{min-width:3.4rem;text-align:right;font-weight:700}
+.reset{margin-top:1.3rem;width:100%;min-height:46px;border-radius:10px;border:1.5px dashed var(--soft);background:none;color:var(--ink);font:600 .95rem var(--body);cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header>
+  <div class="top">
+    <a class="logo" href="#haut">Hors corpus <small>2041</small></a>
+    <nav aria-label="Sections du site">
+      <ul>
+        <li><a href="#histoire">L'histoire</a></li>
+        <li><a href="#monde">Le monde</a></li>
+        <li><a href="#essai">Le paradoxe</a></li>
+        <li><a href="#lampes">Les deux lampes</a></li>
+        <li><a href="#objets">Les objets</a></li>
+        <li><a href="#jeu">Le jeu</a></li>
+        <li><a href="#demarche">La démarche</a></li>
+        <li><a href="#references">Références</a></li>
+      </ul>
+    </nav>
+    <button class="a11y-btn" id="a11y-open" type="button" aria-haspopup="dialog">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5c2.6.9 5.3 1.3 8 1.3s5.4-.4 8-1.3M12 9.8v4.6M12 14.4l-3.2 6.1M12 14.4l3.2 6.1"/></svg>
+      Accessibilité
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="hero" id="haut" aria-labelledby="titre">
+  <div>
+    <p class="kicker">Un projet de design fiction</p>
+    <h1 id="titre">Hors corpus</h1>
+    <p class="lead">Valenciennes, un jeudi d'octobre 2041. Une journée dans la vie de Marie, payée pour que ses gestes apprennent aux machines à être humaines.</p>
+    <p class="sub">Et si, demain, notre quotidien devenait une ressource économique&nbsp;? Ce site vous raconte l'histoire, le monde imaginé autour, puis vous invite à vivre une journée de Marie en réalité virtuelle.</p>
+    <div class="btns">
+      <a class="btn main" href="#histoire">Commencer la journée</a>
+      <a class="btn ghost" href="#jeu">Jouer directement</a>
+    </div>
+  </div>
+
+  <div class="scene">
+    <svg viewBox="0 0 540 470" role="img" aria-labelledby="scene-t">
+      <title id="scene-t">Deux lampes posées sur une table : à gauche la vieille lampe de mineur en laiton, numéro 4127, avec une petite flamme ; à droite la lampe-œil grise de 2041, numéro 0873, avec un œil de verre qui regarde.</title>
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+        <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#b9862c"/><stop offset=".45" stop-color="#e8c56f"/><stop offset="1" stop-color="#8a5d14"/></linearGradient>
+        <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7bcc3"/><stop offset="1" stop-color="#7f727b"/></linearGradient>
+        <radialGradient id="eye" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3d6e6"/></radialGradient>
+      </defs>
+      <!-- fond : fenêtre avec volet -->
+      <rect x="300" y="20" width="200" height="230" rx="100" fill="var(--lilac)"/>
+      <g stroke="var(--line)" stroke-width="3">
+        <line x1="312" y1="120" x2="488" y2="120"/><line x1="306" y1="145" x2="494" y2="145"/><line x1="302" y1="170" x2="498" y2="170"/><line x1="300" y1="195" x2="500" y2="195"/><line x1="300" y1="220" x2="500" y2="220"/>
+      </g>
+      <circle cx="140" cy="230" r="150" fill="url(#glow)"/>
+      <!-- table -->
+      <path d="M0 382 Q270 368 540 382 L540 470 L0 470Z" fill="var(--plum)"/>
+      <path d="M0 382 Q270 368 540 382 L540 392 Q270 378 0 392Z" fill="#000" opacity=".12"/>
+      <!-- ombres -->
+      <ellipse cx="148" cy="384" rx="70" ry="9" fill="#000" opacity=".22"/>
+      <ellipse cx="385" cy="392" rx="92" ry="11" fill="#000" opacity=".22"/>
+
+      <!-- vieille lampe -->
+      <g>
+        <path d="M148 60 q-16 0 -16 16 q0 14 16 14" fill="none" stroke="#5b4630" stroke-width="5" stroke-linecap="round"/>
+        <rect x="140" y="88" width="16" height="22" rx="4" fill="#6a5235"/>
+        <path d="M112 112 h72 l-6 26 h-60z" fill="url(#brass)"/>
+        <rect x="116" y="138" width="64" height="96" rx="6" fill="#fff4d6" opacity=".55"/>
+        <g stroke="#7a5a26" stroke-width="3"><line x1="122" y1="138" x2="122" y2="234"/><line x1="148" y1="138" x2="148" y2="234"/><line x1="174" y1="138" x2="174" y2="234"/></g>
+        <path id="flame" d="M148 160 c-12 18 -14 34 0 46 c14 -12 12 -28 0 -46z" fill="var(--flame)"/>
+        <path d="M148 178 c-5 8 -6 16 0 22 c6 -6 5 -14 0 -22z" fill="#fff3c4"/>
+        <rect x="116" y="138" width="64" height="96" rx="6" fill="url(#glass)"/>
+        <path d="M106 234 h84 l10 36 q6 52 -4 104 q-48 10 -96 0 q-10 -52 -4 -104z" fill="url(#brass)"/>
+        <path d="M106 234 h84 l3 10 h-90z" fill="#5b3d0c" opacity=".35"/>
+        <path d="M108 268 q40 14 80 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+        <rect x="126" y="292" width="44" height="22" rx="3" fill="#d9b25a" stroke="#6b4a12" stroke-width="1.5"/>
+        <text x="148" y="308" text-anchor="middle" font-family="Gloock, Georgia, serif" font-size="14" fill="#3a2508">4127</text>
+      </g>
+
+      <!-- lampe-œil -->
+      <g>
+        <path d="M360 300 q-8 50 -40 82 h132 q-32 -32 -40 -82z" fill="#8c8088"/>
+        <path d="M360 300 q-8 50 -40 82 h26 q22 -30 26 -82z" fill="#fff" opacity=".18"/>
+        <circle cx="386" cy="212" r="104" fill="url(#disc)"/>
+        <circle cx="386" cy="212" r="104" fill="none" stroke="#5f545b" stroke-width="3"/>
+        <circle cx="386" cy="212" r="78" fill="#5f545b" opacity=".35"/>
+        <circle cx="386" cy="212" r="60" fill="url(#eye)" stroke="#4b4048" stroke-width="3"/>
+        <g id="iris">
+          <circle cx="386" cy="212" r="27" fill="var(--accent)"/>
+          <circle cx="386" cy="212" r="27" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="4"/>
+          <circle cx="386" cy="212" r="11" fill="#1d1218"/>
+          <circle cx="377" cy="203" r="5" fill="#fff" opacity=".85"/>
+        </g>
+        <path d="M340 175 q30 -28 70 -18" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+        <rect x="358" y="324" width="56" height="22" rx="3" fill="#d9b25a" stroke="#6b4a12" stroke-width="1.5"/>
+        <text x="386" y="340" text-anchor="middle" font-family="Gloock, Georgia, serif" font-size="13" fill="#3a2508">0873</text>
+      </g>
+
+      <!-- annotations à la main -->
+      <g font-family="Caveat, cursive" fill="var(--plum)" font-size="24">
+        <text x="12" y="40">1884 · elle comptait</text>
+        <text x="40" y="66">les vivants</text>
+        <path d="M70 74 q10 40 56 52" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M118 120 l9 6 -10 4" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round"/>
+        <text x="228" y="440" fill="var(--bg)">2041 · elle compte les surprises</text>
+        <path d="M410 432 q40 -6 44 -60" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M447 378 l7 -8 6 9" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band question" aria-labelledby="q-t">
+  <div class="wrap">
+    <div>
+      <p class="hand">Le point de départ</p>
+      <h2 id="q-t" class="sr">La question</h2>
+      <blockquote>Si demain notre humanité devient une ressource, aurons-nous encore le droit de simplement vivre&nbsp;?</blockquote>
+    </div>
+    <div>
+      <p>Aujourd'hui, les intelligences artificielles apprennent grâce à nos images, nos vidéos et nos textes. HORS CORPUS imagine l'étape d'après&nbsp;: des machines si avancées qu'il leur faut autre chose, le réel lui-même. Nos gestes spontanés, nos petites maladresses, tout ce qu'elles ne savent pas encore imiter.</p>
+      <p style="margin:0">Dans ce monde, le travail a presque disparu. Pour vivre, on accepte d'être filmé, mesuré, enregistré.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="histoire" aria-labelledby="h-t">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="hand">Une journée, sept moments</p>
+        <h2 id="h-t">La journée de Marie</h2>
+        <p class="lead">Marie a 32 ans. Elle était comptable avant que les machines comptent mieux qu'elle. Suivez-la heure par heure.</p>
+      </div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Moment précédent">←</button>
+        <button type="button" id="next" aria-label="Moment suivant">→</button>
+      </div>
+    </div>
+
+    <ol class="clock" id="clock" aria-label="Aller à un moment de la journée">
+      <li><button type="button" data-i="0" aria-current="true">6 h 40</button></li>
+      <li><button type="button" data-i="1">7 h 05</button></li>
+      <li><button type="button" data-i="2">Matinée</button></li>
+      <li><button type="button" data-i="3">11 h</button></li>
+      <li><button type="button" data-i="4">13 h</button></li>
+      <li><button type="button" data-i="5">Le soir</button></li>
+      <li><button type="button" data-i="6">21 h</button></li>
+    </ol>
+
+    <div class="carnet" id="carnet" tabindex="0" aria-label="Les sept moments de l'histoire, faites défiler sur le côté">
+      <article class="page">
+        <div class="hour">6 h 40</div>
+        <h3>La lampe</h3>
+        <p>Sur la table de nuit, la lampe s'allume toute seule. Ce n'est pas une vraie lampe&nbsp;: c'est un disque gris avec un œil de verre. Marie enfile son gilet gris, matricule 0873. Sa grand-mère Lucienne, elle, garde la vraie lampe de mineur de son père.</p>
+        <blockquote>«&nbsp;Eux, ils comptaient les vivants. Vous, vous comptez les surprises.&nbsp;»</blockquote>
+        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Jauge de demi-vie&nbsp;: 61&nbsp;%. Votre originalité a baissé de 4 points cette semaine.</div></div>
+      </article>
+      <article class="page">
+        <div class="hour">7 h 05</div>
+        <h3>La mission</h3>
+        <p>Mission 278&nbsp;: produire une interaction non scénarisée avec un objet de l'espace public, à Anzin – Arenberg. Le centre-ville est gris foncé sur la carte, déjà trop filmé. Six kilomètres à pied, frais non remboursés.</p>
+        <blockquote>«&nbsp;Refus autorisé&nbsp;: oui. Conséquence du refus&nbsp;: réduction du complément logement.&nbsp;»</blockquote>
+        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Récompense&nbsp;: 18 points. Données demandées&nbsp;: vidéo, mains, trajet, voix.</div></div>
+      </article>
+      <article class="page">
+        <div class="hour">Matinée</div>
+        <h3>Le pain noir</h3>
+        <p>Chez Mme Haddad, commerce «&nbsp;opaque&nbsp;», le pain coûte trente centimes de plus&nbsp;: c'est le prix du pain sans caméra. Plus loin, Ahmed est assis sans gilet. Sa jauge est à 3&nbsp;%. On dit qu'il est «&nbsp;au terril&nbsp;».</p>
+        <blockquote>«&nbsp;Ils m'ont dit que j'étais devenu… prévisible.&nbsp;»</blockquote>
+        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>La voix du gilet</b>Votre rythme de marche est très régulier. Suggestion&nbsp;: changez de vitesse.</div></div>
+      </article>
+      <article class="page">
+        <div class="hour">11 h</div>
+        <h3>La zone enfant</h3>
+        <p>Près de l'école d'Anzin, l'œil se ferme tout seul. Pour la première fois depuis une semaine, personne ne regarde Marie. D'autres «&nbsp;gris&nbsp;» viennent s'asseoir ici pour respirer. Une petite fille dessine un escargot à la craie.</p>
+        <blockquote>«&nbsp;Les enfants, c'est notre cathédrale.&nbsp;»</blockquote>
+        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h10" stroke="currentColor" stroke-width="2"/></svg><div><b>Gilet Corpus</b>Zone enfant&nbsp;: capture suspendue. Merci pour votre confiance.</div></div>
+      </article>
+      <article class="page">
+        <div class="hour">13 h</div>
+        <h3>Le vieux puits</h3>
+        <p>À Arenberg, sous le chevalement de la mine, des centaines de gris se rassemblent. La Basly organise la grève&nbsp;: tous font le même geste, encore et encore, pour que leurs données ne valent plus rien. Puis, au second sifflet, Marie appuie sur le bouton HORS CORPUS.</p>
+        <blockquote>«&nbsp;Aujourd'hui, on ne va pas arrêter de monter. On va arrêter d'être nouveaux.&nbsp;»</blockquote>
+        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h10" stroke="currentColor" stroke-width="2"/></svg><div><b>Partout, à la même seconde</b>Interruption volontaire. Cette période ne pourra pas être valorisée.</div></div>
+      </article>
+      <article class="page">
+        <div class="hour">Le soir</div>
+        <h3>Le noir qui parle</h3>
+        <p>Dans le tram, le téléphone vibre. Marie a été payée pour avoir refusé. Le refus de 4&nbsp;312 personnes est devenu une donnée rare, parfaite pour apprendre à une machine à prévoir les grèves.</p>
+        <blockquote>Un trou, de la forme exacte de leur absence.</blockquote>
+        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Bravo, Marie. Récompense exceptionnelle&nbsp;: +212 points.</div></div>
+      </article>
+      <article class="page">
+        <div class="hour">21 h</div>
+        <h3>Les deux lampes</h3>
+        <p>Dans la cuisine, Marie pose la vieille lampe à côté de la sienne. Elle tourne la molette&nbsp;: une petite flamme jaune, qui ne regarde personne. Le volet de son œil reste fermé. Pour combien de temps&nbsp;?</p>
+        <blockquote>«&nbsp;Qu'est-ce qu'ils ont appris de toi aujourd'hui&nbsp;? — Que je peux disparaître.&nbsp;»</blockquote>
+        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Demain sera une belle journée pour contribuer.</div></div>
+      </article>
+    </div>
+
+    <details class="full">
+      <summary>Lire la nouvelle en entier (environ 10 minutes)</summary>
+      <div class="story">
+        <p><em>Valenciennes, un jeudi d'octobre 2041.</em></p>
+        <h4>1. La lampe</h4>
+        <p>À 6 h 40, la lampe s'allume toute seule sur la table de nuit.</p>
+        <p>Ce n'est pas une vraie lampe. C'est un disque gris avec, au milieu, un œil de verre qui se tourne doucement vers Marie. Une voix de femme, très calme, dit&nbsp;:</p>
+        <p>— Bonjour Marie. Aujourd'hui est une belle journée pour contribuer.</p>
+        <p>Marie ne répond pas. On ne répond jamais. Elle regarde le plafond. Dans la cuisine, son téléphone vibre&nbsp;: <em>Jauge de demi-vie&nbsp;: 61&nbsp;%. Votre originalité a baissé de 4 points cette semaine. Suggestion&nbsp;: changez de trajet.</em></p>
+        <p>Elle a trente-deux ans. Elle était comptable, avant. Le cabinet a fermé il y a six ans, parce que les machines comptent mieux que les gens. Depuis, elle touche le revenu de contribution&nbsp;: 930 euros par mois, si elle fait ses points. Si elle n'en fait pas assez, la somme baisse, un peu chaque semaine, sans cris, sans lettre. L'application dit seulement&nbsp;: <em>Ajustement de votre revenu&nbsp;: −14,80&nbsp;€.</em></p>
+        <p>Elle enfile le gilet gris. Les épaulettes, les bracelets, la barre de lumière sur la poitrine, la lampe-œil fixée au gilet. Au centre du gilet, une petite plaque en laiton avec un numéro&nbsp;: 0873. Dans la rue, on dit&nbsp;: «&nbsp;Elle est en gris&nbsp;», comme on disait autrefois d'un ouvrier&nbsp;: «&nbsp;Il est en bleu.&nbsp;»</p>
+        <p>— Tu manges quelque chose&nbsp;? dit une voix derrière elle.</p>
+        <p>C'est Lucienne, sa grand-mère, quatre-vingt-quatre ans. Après soixante-quinze ans, on est exempté. On a le droit de rester opaque. C'est la seule chose que l'âge ait gagnée.</p>
+        <p>Sur l'étagère de Lucienne, il y a une vraie lampe, en métal cabossé, avec un crochet et une plaque de laiton&nbsp;: numéro 4127. C'est celle de son père, qui a été mineur au fond pendant trente ans.</p>
+        <p>— Ton arrière-grand-père rendait sa lampe tous les soirs, dit Lucienne. On comptait les lampes pour savoir qui était remonté. Eux, ils comptaient les vivants.</p>
+        <p>— Et nous&nbsp;?</p>
+        <p>— Vous, vous comptez les surprises.</p>
+        <h4>2. La mission</h4>
+        <p>À 7 h 05, le téléphone sonne doucement.</p>
+        <p><em>MISSION 278. Secteur&nbsp;: Anzin – Arenberg. Objectif&nbsp;: produire une interaction non scénarisée avec un objet de l'espace public. Durée minimale&nbsp;: 12 minutes. Données demandées&nbsp;: vidéo, mains, trajet, voix. Récompense&nbsp;: 18 points. Refus autorisé&nbsp;: oui. Conséquence du refus&nbsp;: réduction du complément logement.</em></p>
+        <p>Marie ouvre la carte. Autrefois, une carte montrait des rues. Celle-ci montre du vide. Le centre de Valenciennes est gris foncé&nbsp;: zone saturée, valeur nulle. La Place d'Armes a été filmée tant de fois que personne n'est plus payé pour y marcher. Plus on va vers le nord-ouest, plus c'est vert&nbsp;: Anzin, la forêt, Arenberg. Zone peu documentée. Une ligne bleue de six kilomètres. Les frais de transport ne sont pas remboursés.</p>
+        <p>Elle part à pied.</p>
+        <h4>3. Le pain noir</h4>
+        <p>Elle passe d'abord à la boulangerie de Mme Haddad. Sur la vitrine, un autocollant&nbsp;: un rond noir. Commerce opaque. Au moment d'entrer, le gilet vibre.</p>
+        <p><em>Personne non contributrice détectée. Visage flouté.</em></p>
+        <p>— Tu me floutes, hein&nbsp;? dit Mme Haddad, sans lever les yeux de son comptoir.</p>
+        <p>— Je te floute.</p>
+        <p>Le pain coûte trente centimes de plus ici. C'est le prix du pain sans caméra. Marie paie. Son téléphone affiche&nbsp;: <em>Achat dans un commerce opaque&nbsp;: aucune donnée valorisable.</em> Elle sort. La barre de lumière, sur sa poitrine, reste verte.</p>
+        <p>Sur le chemin du canal, la voix dit&nbsp;:</p>
+        <p>— Votre rythme de marche est très régulier. Suggestion&nbsp;: changez de vitesse.</p>
+        <p>Marie essaie. Elle accélère, ralentit, fait un petit saut. Elle se sent ridicule. Elle ne sait plus marcher. Elle se rappelle qu'enfant, elle sautait dans les flaques, et que personne ne lui demandait de surprendre qui que ce soit.</p>
+        <p>Le long de l'Escaut, les terrils sont couverts d'arbres. Elle croise Ahmed, un voisin, assis sur un banc, sans gilet. Il regarde l'eau.</p>
+        <p>— Pas de mission&nbsp;?</p>
+        <p>— Plus de mission. Ma jauge est à trois pour cent.</p>
+        <p>Elle sait ce que cela veut dire. Les épuisés. On dit qu'ils sont «&nbsp;au terril&nbsp;».</p>
+        <p>— Ils m'ont dit que j'étais devenu… Il cherche le mot. Prévisible.</p>
+        <p>Elle ne sait pas quoi répondre. Elle lui laisse la moitié du pain.</p>
+        <h4>4. La zone enfant</h4>
+        <p>Vers 11 heures, près de l'école d'Anzin, le gilet fait un bruit doux, comme une respiration.</p>
+        <p><em>Zone enfant&nbsp;: capture suspendue. Merci pour votre confiance.</em></p>
+        <p>L'œil de la lampe se ferme tout seul. La barre de lumière s'éteint. Marie s'arrête. C'est la première fois depuis la semaine dernière que personne ne la regarde.</p>
+        <p>Le long de la grille, sur les bancs, d'autres gris sont assis, les yeux fermés, un sandwich à la main. Ils ne parlent pas. Un homme dit à voix basse&nbsp;:</p>
+        <p>— On vient respirer. Les enfants, c'est notre cathédrale.</p>
+        <p>De l'autre côté de la grille, une petite fille dessine un escargot à la craie sur le sol de la cour. Personne ne la mesure. Personne ne lui paie rien. Marie la regarde longtemps. Elle pense&nbsp;: voilà donc ce que c'est, ne pas être utile.</p>
+        <p>Sur un poteau, une affiche&nbsp;: <em>Projet de loi sur la captation indirecte aux abords des écoles. Consultation en cours.</em></p>
+        <h4>5. Le vieux puits</h4>
+        <p>À 13 heures, elle arrive à Arenberg.</p>
+        <p>Elle le reconnaît tout de suite&nbsp;: le grand chevalement de métal, la tour qui tenait les câbles de la mine, noir et rouillé, tout droit au milieu de l'herbe. Il ne sert plus à rien depuis plus d'un demi-siècle. Une plaque dit qu'il est classé au patrimoine mondial. Son gilet vibre&nbsp;:</p>
+        <p><em>Zone classée&nbsp;: capture interdite par la convention patrimoniale. Aucun point possible.</em></p>
+        <p>Sur la carte, à l'endroit du puits, il y a un rond noir et ces mots&nbsp;: <em>Structure sans fonction. Adresse&nbsp;: aucune.</em></p>
+        <p>Ils sont déjà là, des centaines, en gris. Sur les marches d'une vieille baraque, une femme aux cheveux blancs, bras levés, parle sans micro&nbsp;:</p>
+        <p>— On m'appelle la Basly, vous savez pourquoi. En 1884, à Anzin, ils ont arrêté de descendre. On leur a dit&nbsp;: sans vous, pas de charbon. Ils ont répondu&nbsp;: sans nous, pas de feu.</p>
+        <p>Quelqu'un rit. Elle continue.</p>
+        <p>— Aujourd'hui, on ne va pas arrêter de monter. On va arrêter d'être nouveaux.</p>
+        <p>Elle explique. D'abord, la grève du pareil. À son signal, tout le monde fera le même geste&nbsp;: ouvrir la vieille porte de la baraque, la refermer, l'ouvrir, la refermer. Sans fin. Les gilets enregistreront des milliers de fois la même chose. Valeur&nbsp;: zéro.</p>
+        <p>Puis, au deuxième signal, le noir.</p>
+        <p>Marie sent son cœur battre. Son téléphone vibre&nbsp;: <em>Attention&nbsp;: 78&nbsp;% du quota hebdomadaire atteint. Votre complément logement peut être affecté.</em></p>
+        <p>Le premier signal retentit&nbsp;: un coup de sifflet, comme à la fin d'une journée de fosse. Elle ouvre la porte. La referme. L'ouvre. Autour d'elle, c'est une pluie de petits bruits de gonds. Les messages arrivent&nbsp;: <em>Redondance détectée. Valeur&nbsp;: 0 point. Redondance détectée. Suggestion&nbsp;: changez de geste.</em> Elle ne change pas de geste. Elle sourit sans le vouloir.</p>
+        <p>Au bout de dix minutes, le deuxième sifflet.</p>
+        <p>Marie pose le pouce sur le bouton HORS CORPUS. Il est gros, lourd, un vrai bouton de machine. Sur son téléphone, la grande fenêtre s'ouvre&nbsp;: <em>Vous êtes libre d'interrompre votre contribution. Perte estimée&nbsp;: 14,80&nbsp;€.</em> Deux boutons&nbsp;: un grand vert, un petit gris.</p>
+        <p>Elle pense à Mme Haddad et à son pain noir. À Ahmed, au terril. À la petite fille et à son escargot. À la lampe cabossée de Lucienne.</p>
+        <p>Elle appuie.</p>
+        <p>Il y a un bruit, un seul, répété des centaines de fois&nbsp;: clic. Un bruit de pluie de petites pièces. Tous les volets se ferment en même temps. La voix dit, partout, à la même seconde&nbsp;:</p>
+        <p>— Interruption volontaire. Cette période ne pourra pas être valorisée.</p>
+        <p>Quelqu'un se met à rire. Puis plusieurs. Puis ils se taisent. On n'entend plus que le vent dans le chevalement.</p>
+        <h4>6. Le noir qui parle</h4>
+        <p>Le soir, dans le tram, le téléphone vibre.</p>
+        <p><em>Bravo, Marie. Aujourd'hui, vous avez participé à un événement très rare&nbsp;: une interruption collective de 4&nbsp;312 personnes. Les modèles de la Compagnie vous remercient. Récompense exceptionnelle&nbsp;: +212 points.</em></p>
+        <p>Elle relit. Elle ne comprend pas. Puis elle comprend.</p>
+        <p>On l'a payée pour avoir refusé. Le refus lui-même est devenu une donnée&nbsp;: un événement rare, très précieux, parfait pour apprendre à une machine à prévoir les grèves. Elle ouvre la carte. Au-dessus d'Arenberg, il y a un cercle noir, parfaitement net. Elle se dit que c'est le portrait le plus précis qu'on ait jamais fait de ces quatre mille personnes&nbsp;: un trou, de la forme exacte de leur absence.</p>
+        <p>Elle ne sait pas si elle doit rire ou pleurer. Elle fait les deux, dans le tram, sans bruit.</p>
+        <h4>7. Les deux lampes</h4>
+        <p>Lucienne l'attend dans la cuisine, avec la soupe.</p>
+        <p>— Alors&nbsp;? Qu'est-ce qu'ils ont appris de toi aujourd'hui&nbsp;?</p>
+        <p>— Que je peux disparaître.</p>
+        <p>— Non, dit Lucienne. Qu'ils ont besoin que tu reviennes demain.</p>
+        <p>Marie sort la vieille lampe de l'étagère. Elle la pose sur la table, à côté de la sienne, à côté de l'œil de verre fermé. L'une a un numéro de laiton, l'autre aussi. L'une comptait les vivants. L'autre compte les surprises. Elle tourne la molette de la vieille lampe&nbsp;: une petite flamme jaune, tremblante, qui ne regarde personne.</p>
+        <p>À 21 heures, le téléphone vibre une dernière fois.</p>
+        <p><em>Demain sera une belle journée pour contribuer.</em></p>
+        <p>Marie regarde le volet fermé. Elle ne sait pas encore pour combien de temps elle le laissera comme ça.</p>
+        <p><strong>FIN</strong></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="band monde" id="monde" aria-labelledby="m-t">
+  <div class="wrap">
+    <p class="hand">Petit lexique de 2041</p>
+    <h2 id="m-t">Le monde de Marie, en six mots</h2>
+    <p class="lead">Pas besoin de tout retenir. Voici les pièces du système, expliquées simplement.</p>
+    <dl class="lexique">
+      <div class="term"><dt>La Compagnie du Réel</dt><dd>L'entreprise qui achète le réel. Elle paie les habitants pour récolter leurs gestes et entraîner ses intelligences artificielles.</dd></div>
+      <div class="term"><dt>LA VEINE</dt><dd>L'application des contributeurs. On y reçoit ses missions, on voit ses gains, sa jauge, ses pénalités et la carte des zones à filmer.</dd></div>
+      <div class="term"><dt>Le gilet Corpus</dt><dd>Une caméra sur le côté, des bracelets et des capteurs aux bras, aux coudes, aux genoux et sur la tête. Il enregistre chaque mouvement.</dd></div>
+      <div class="term"><dt>Le revenu de contribution</dt><dd><span class="big">930&nbsp;€</span>par mois, si l'on fait assez de points. Sinon, la somme baisse un peu chaque semaine, sans bruit&nbsp;: −14,80&nbsp;€.</dd></div>
+      <div class="term"><dt>La demi-vie de l'originalité</dt><dd>Une jauge qui mesure la rareté de vos gestes. Plus un geste a déjà été filmé, moins il vaut. Ahmed est descendu à 3&nbsp;%.</dd></div>
+      <div class="term"><dt>Le bouton HORS CORPUS</dt><dd>Un gros bouton de machine sur le gilet. Il coupe la captation. C'est la seule façon de reprendre son corps… pour un moment.</dd></div>
+    </dl>
+
+    <div style="margin-top:clamp(2.5rem,6vw,4.5rem)">
+      <h3 id="carte">La carte des vides</h3>
+      <p>Sur la carte de LA VEINE, les rues n'ont plus de noms. Elles ont une valeur. Là où tout a déjà été filmé, on ne gagne plus rien. Il faut aller là où personne n'a encore regardé.</p>
+      <div class="carte">
+        <figure class="map" style="margin:0">
+          <svg viewBox="0 0 520 430" role="img" aria-labelledby="map-t">
+            <title id="map-t">Carte officielle schématique du Valenciennois en 2041, par la Compagnie du Réel. Au nord-ouest, la forêt et le chevalement d'Arenberg ; au milieu, Anzin et son école ; au sud-est, le centre de Valenciennes, saturé. Une ligne pointillée de 6 kilomètres relie le centre au chevalement.</title>
+            <defs>
+              <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--grey)" opacity=".35"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--soft)" stroke-width="3" opacity=".6"/></pattern>
+            </defs>
+            <rect width="520" height="430" fill="var(--paper)"/>
+            <g stroke="var(--line)" stroke-width="1" opacity=".7"><path d="M0 107h520M0 215h520M0 322h520M130 0v430M260 0v430M390 0v430"/></g>
+            <!-- forêt -->
+            <path d="M24 40 C70 14 180 18 250 40 C290 54 300 100 270 140 C240 182 170 200 110 190 C56 182 14 150 16 100 C17 72 10 52 24 40Z" fill="var(--accent)" opacity=".42"/>
+            <g fill="var(--accent)" opacity=".55"><circle cx="70" cy="70" r="7"/><circle cx="95" cy="58" r="6"/><circle cx="130" cy="80" r="7"/><circle cx="60" cy="120" r="6"/><circle cx="160" cy="60" r="6"/><circle cx="230" cy="80" r="7"/><circle cx="110" cy="150" r="6"/><circle cx="240" cy="120" r="6"/></g>
+            <!-- Escaut -->
+            <path d="M520 400 C470 380 455 340 420 300 C385 262 360 240 330 205 C300 170 305 120 330 70 C345 40 340 18 330 0" fill="none" stroke="#8fb0d6" stroke-width="9" stroke-linecap="round"/>
+            <text x="338" y="118" font-family="Karla, sans-serif" font-size="14" font-style="italic" fill="#5f7fa6" transform="rotate(-70 338 118)">l'Escaut</text>
+            <!-- Anzin -->
+            <path d="M250 190 C290 170 360 180 380 215 C400 250 370 285 320 285 C270 286 236 262 236 230 C236 212 240 198 250 190Z" fill="var(--accent)" opacity=".22"/>
+            <circle cx="282" cy="236" r="26" fill="none" stroke="var(--plum)" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="274" y="228" width="16" height="14" fill="var(--plum)"/><path d="M272 229 l10 -8 10 8z" fill="var(--plum)"/>
+            <!-- centre -->
+            <path d="M390 290 C430 270 495 285 505 330 C515 375 470 410 420 405 C375 400 352 370 358 335 C362 312 372 298 390 290Z" fill="url(#hatch)" stroke="var(--soft)" stroke-width="1.5"/>
+            <circle cx="432" cy="345" r="6" fill="var(--ink)"/>
+            <!-- commerces opaques -->
+            <g fill="var(--ink)"><circle cx="468" cy="318" r="5"/><circle cx="405" cy="375" r="5"/><circle cx="320" cy="262" r="5"/></g>
+            <g fill="none" stroke="var(--ink)" stroke-width="1.5"><circle cx="468" cy="318" r="8.5"/><circle cx="405" cy="375" r="8.5"/><circle cx="320" cy="262" r="8.5"/></g>
+            <!-- trajet -->
+            <path d="M432 345 C400 320 350 300 310 270 C270 240 230 200 196 156" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <!-- chevalement -->
+            <circle cx="190" cy="148" r="22" fill="var(--ink)"/>
+            <g stroke="var(--paper)" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M180 162 L188 134 L196 162 M183 152 h12 M185 143 h8"/><circle cx="188" cy="133" r="3.5"/></g>
+            <path d="M14 337 h28" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <!-- rose des vents -->
+            <g transform="translate(478 46)"><circle r="20" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M0 -16 L5 0 L0 16 L-5 0Z" fill="var(--ink)"/><text y="-25" text-anchor="middle" font-family="Gloock, serif" font-size="14" fill="var(--ink)">N</text></g>
+            <!-- étiquettes -->
+            <g font-family="Karla, sans-serif" font-size="15" fill="var(--ink)" stroke="var(--paper)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+              <text x="40" y="34" font-weight="700">Forêt d'Arenberg · réserve</text>
+              <text x="40" y="52" fill="var(--plum)" font-weight="700">+12,00 € / h</text>
+              <text x="62" y="214" font-weight="700">Chevalement</text>
+              <text x="62" y="231">capture interdite</text>
+              <text x="62" y="248" font-style="italic" fill="var(--soft)">Adresse : aucune</text>
+              <text x="330" y="186" font-weight="700">Anzin</text>
+              <text x="330" y="203" fill="var(--plum)" font-weight="700">+8,50 € / h</text>
+              <text x="252" y="272" font-size="14" fill="var(--plum)" text-anchor="end">école : capture suspendue</text>
+              <text x="512" y="424" font-weight="700" text-anchor="end">Centre de Valenciennes</text>
+              <text x="424" y="337" font-size="13" text-anchor="end">Place d'Armes</text>
+              <text x="512" y="280" font-size="13" fill="var(--soft)" text-anchor="end">zone saturée · 0 €</text>
+              <text x="458" y="302" font-size="13" text-anchor="middle">commerce opaque</text>
+              <text x="48" y="342" font-size="14" fill="var(--accent)" font-weight="700">trajet de la mission : 6 km à pied</text>
+            </g>
+            <g font-family="Gloock, serif" fill="var(--ink)"><rect x="10" y="352" width="196" height="66" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="22" y="376" font-size="15">Compagnie du Réel</text>
+              <text x="22" y="395" font-size="13" font-family="Karla, sans-serif">Carte officielle du Valenciennois</text>
+              <text x="22" y="410" font-size="13" font-family="Karla, sans-serif">Octobre 2041</text></g>
+          </svg>
+          <figcaption>Carte schématique, pas à l'échelle. Les rues ont disparu&nbsp;: il ne reste que la valeur des lieux.</figcaption>
+        </figure>
+        <ul class="zones">
+          <li class="zone"><strong>Centre de Valenciennes</strong><div class="bar" aria-hidden="true"><i style="width:3%"></i></div><span class="val">0&nbsp;€/h</span><small>Zone saturée. La Place d'Armes a été filmée des milliers de fois.</small></li>
+          <li class="zone"><strong>Anzin</strong><div class="bar" aria-hidden="true"><i style="width:68%"></i></div><span class="val">+8,50&nbsp;€/h</span><small>Peu documentée. On y envoie Marie pour sa mission.</small></li>
+          <li class="zone"><strong>Forêt d'Arenberg</strong><div class="bar" aria-hidden="true"><i style="width:96%"></i></div><span class="val">+12,00&nbsp;€/h</span><small>Réserve encore sauvage, la plus recherchée.</small></li>
+          <li class="zone"><strong>Chevalement d'Arenberg, écoles, commerces opaques</strong><div class="bar" aria-hidden="true"><i class="hatch"></i></div><span class="val">Interdit</span><small>Patrimoine classé, zones enfants et boutiques «&nbsp;au rond noir&nbsp;»&nbsp;: la caméra doit s'éteindre.</small></li>
+      </ul>
+      </div>
+      <p class="src">Montants repris de l'interface LA VEINE, l'application fictive du projet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="essai" aria-labelledby="p-t">
+  <div class="wrap paradox">
+    <div>
+      <p class="hand">À vous d'essayer</p>
+      <h2 id="p-t">Le paradoxe de l'originalité</h2>
+      <p class="lead">Dans ce monde, on vous paie pour être surprenante. Mais chaque surprise enregistrée apprend à la machine à vous imiter.</p>
+      <p>Faites un geste. Puis refaites-le. Regardez ce qu'il vaut la deuxième fois. C'est la «&nbsp;demi-vie&nbsp;»&nbsp;: à chaque répétition, un geste perd la moitié de sa valeur.</p>
+      <p>Et quand vous en avez assez, appuyez sur le bouton. Vous verrez ce qui arrive à Marie à la fin de l'histoire.</p>
+    </div>
+    <div class="lab" aria-labelledby="lab-t">
+      <div class="lab-top"><span id="lab-t">Gilet Corpus n°&nbsp;0873</span><span class="rec" id="rec"><i aria-hidden="true"></i><span id="rec-t">Captation en cours</span></span></div>
+      <div class="gestes" id="gestes"></div>
+      <div class="meter"><div class="lbl"><span>Vos points</span><span id="pts-v">0</span></div><div class="track"><div class="fill" id="pts"></div></div></div>
+      <div class="meter"><div class="lbl"><span>Ce que la machine sait déjà de vous</span><span id="ml-v">0&nbsp;%</span></div><div class="track"><div class="fill m" id="ml"></div></div></div>
+      <p class="log" id="log" aria-live="polite">Choisissez un geste pour commencer.</p>
+      <button class="hc-btn" id="hc" type="button">HORS CORPUS</button>
+    </div>
+  </div>
+</section>
+
+<section class="band lampes" id="lampes" aria-labelledby="l-t">
+  <div class="wrap">
+    <p class="hand">Pourquoi Valenciennes&nbsp;?</p>
+    <h2 id="l-t">Deux lampes, deux époques</h2>
+    <p class="lead">Le projet est né dans le bassin minier. Hier, les mineurs vendaient la force de leur corps. En 2041, les contributeurs vendent ce que leur corps a d'imprévisible.</p>
+    <div class="duo">
+      <article>
+        <span class="plaque">4127</span>
+        <h3>La lampe du mineur</h3>
+        <p>À la lampisterie, chaque mineur échangeait un jeton à son numéro contre sa lampe. Le soir, on comptait les lampes rendues pour savoir qui était remonté du fond.</p>
+        <p>En 1884, à Anzin, les mineurs font grève pendant 56 jours. Émile Basly, qui avait fondé leur syndicat l'année d'avant, devient une figure de la lutte ouvrière.</p>
+      </article>
+      <div class="vs" aria-hidden="true">devient</div>
+      <article>
+        <span class="plaque">0873</span>
+        <h3>La lampe-œil</h3>
+        <p>Les mineurs portaient leur lampe sur leur casque. En 2041, on garde la même idée, mais la lampe-œil est intégrée au gilet. Elle ne sert plus à voir mais à être vue. Le matricule en laiton est resté. On ne compte plus les vivants&nbsp;: on compte les surprises. Dans le jeu, elle a même un nom&nbsp;: le Lampiste.</p>
+        <p>En 2041, la grève change de forme&nbsp;: on refait mille fois le même geste pour que les données ne valent plus rien, puis on éteint tout.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="objets" aria-labelledby="o-t">
+  <div class="wrap">
+    <p class="hand">Rendre le futur concret</p>
+    <h2 id="o-t">Les objets du projet</h2>
+    <p class="lead">Un design fiction se touche. Pour que ce monde existe vraiment, j'ai fabriqué ses objets.</p>
+    <div class="objets">
+      <article class="obj">
+        <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="62" y="108" width="76" height="14" rx="2" fill="#c9a27a"/><circle cx="100" cy="68" r="44" fill="#d9b48a" stroke="#8a6a44" stroke-width="2" stroke-dasharray="5 3"/><circle cx="100" cy="68" r="22" fill="#fff"/><circle cx="104" cy="70" r="10" fill="var(--accent)"/><circle cx="104" cy="70" r="4" fill="#1d1218"/></svg>
+        <span class="tag">Maquette</span>
+        <h3>La lampe-œil en carton</h3>
+        <p>Mi-lampe de mineur, mi-caméra de surveillance. L'œil au centre rappelle que le système regarde tout le temps.</p>
+      </article>
+      <article class="obj">
+        <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="62" y="14" width="76" height="124" rx="12" fill="var(--ink)"/><rect x="68" y="26" width="64" height="100" rx="4" fill="var(--paper)"/><rect x="74" y="34" width="52" height="8" rx="2" fill="var(--accent)"/><rect x="74" y="48" width="40" height="5" rx="2" fill="var(--line)"/><rect x="74" y="60" width="52" height="6" rx="3" fill="var(--line)"/><rect x="74" y="60" width="32" height="6" rx="3" fill="var(--plum)"/><rect x="74" y="76" width="52" height="16" rx="3" fill="var(--lilac)"/><rect x="74" y="98" width="52" height="16" rx="3" fill="var(--lilac)"/></svg>
+        <span class="tag">Application web</span>
+        <h3>LA VEINE</h3>
+        <p>L'interface des contributeurs&nbsp;: missions, gains, jauge d'originalité, pénalités, carte des zones et simulation de la caméra qui s'allume quand on accepte une mission.</p>
+        <a class="more" href="https://aichaboye.github.io/La-Veine/" target="_blank" rel="noopener">Ouvrir LA VEINE ↗</a>
+      </article>
+      <article class="obj">
+        <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M70 22 q30 -12 60 0 l14 30 -10 6 v70 h-68 v-70 l-10 -6z" fill="#8c8088"/><rect x="84" y="74" width="32" height="6" rx="3" fill="#7cd992"/><rect x="92" y="90" width="16" height="10" rx="1" fill="#d9b25a"/><circle cx="140" cy="46" r="7" fill="#2a1820"/><g fill="var(--accent)"><circle cx="58" cy="66" r="5"/><circle cx="142" cy="66" r="5"/><circle cx="80" cy="130" r="5"/><circle cx="120" cy="130" r="5"/><circle cx="100" cy="14" r="5"/></g></svg>
+        <span class="tag">Dispositif</span>
+        <h3>Le gilet Corpus</h3>
+        <p>Une caméra sur le côté, une barre de lumière sur la poitrine, des capteurs aux bras, aux coudes, aux jambes, aux genoux et sur la tête. La surveillance ne passe plus par l'écran&nbsp;: elle colle au corps.</p>
+      </article>
+      <article class="obj">
+        <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="48" y="16" width="62" height="118" rx="2" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><circle cx="79" cy="56" r="18" fill="var(--accent)" opacity=".7"/><rect x="58" y="86" width="42" height="6" fill="var(--ink)"/><rect x="58" y="98" width="30" height="4" fill="var(--line)"/><rect x="104" y="40" width="70" height="90" rx="2" fill="var(--paper)" stroke="var(--line)" stroke-width="2" transform="rotate(6 139 85)"/><path d="M114 60 q20 10 46 -4 M118 90 q24 -8 44 10" stroke="var(--plum)" stroke-width="3" fill="none" transform="rotate(6 139 85)"/><circle cx="150" cy="100" r="6" fill="var(--ink)" transform="rotate(6 139 85)"/></svg>
+        <span class="tag">Carte faite · affiche à venir</span>
+        <h3>La carte et l'affiche</h3>
+        <p>La carte officielle du Valenciennois montre les zones saturées, recherchées et interdites. L'affiche de la Compagnie du Réel reprendra le slogan du jeu&nbsp;: «&nbsp;Parce que vous êtes unique. … Encore un peu.&nbsp;»</p>
+        <a class="more" href="#carte">Voir la carte</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band jeu" id="jeu" aria-labelledby="j-t">
+  <div class="wrap">
+    <p class="hand" style="color:var(--brass-bg)">La fin du site, le début du jeu</p>
+    <h2 id="j-t">À votre tour, enfilez le gilet</h2>
+    <p class="lead">Pour ce projet de design fiction, j'ai créé un projet de réalité virtuelle, réalisé sous Unity&nbsp;: <strong>Un jeudi d'octobre 2041</strong>. Vous y êtes Marie, matricule 0873, le temps d'une autre journée. Pas besoin de casque&nbsp;: le jeu se joue directement sur votre écran.</p>
+
+    <!-- JEU : colle le lien du jeu en ligne dans GAME_URL, tout en bas du fichier (dans le script). -->
+    <div class="game-wrap" id="game-wrap">
+    <div class="game" id="game">
+      <div class="poster" id="game-poster">
+        <div>
+          <h3>Un jeudi d'octobre 2041</h3>
+          <p>Mettez le son&nbsp;: le jeu a des voix et des sous-titres.</p>
+          <div class="btns">
+            <button class="btn main" type="button" id="game-play">▶&nbsp;Lancer le jeu ici</button>
+            <a class="btn ghost" id="game-tab" href="#jeu" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="game-bar">
+      <span id="game-note">Si le jeu ne s'affiche pas ici, ouvrez-le dans un nouvel onglet.</span>
+      <div class="ctrl" id="game-ctrl" hidden>
+        <button type="button" id="game-pause" aria-pressed="false">❚❚&nbsp;Pause</button>
+        <button type="button" id="game-full">Plein écran</button>
+        <button type="button" id="game-stop">■&nbsp;Arrêter le jeu</button>
+      </div>
+    </div>
+    </div>
+
+    <p class="quote">«&nbsp;Marie. Si vous appuyez, je vous vois plus. … Faites ce que vous voulez. C'est vous qui avez un corps.&nbsp;» Le Lampiste</p>
+
+    <h3 style="margin-top:2.5rem">Une liberté surveillée</h3>
+    <p>Le jeu vous laisse faire certains choix, mais pas tous. Comme Marie, vous avez un peu de liberté à l'intérieur d'un système qui décide du reste.</p>
+    <div class="free">
+      <div>
+        <h4>Ce que vous choisissez</h4>
+        <ul>
+          <li>Regarder autour de vous, à votre rythme.</li>
+          <li>Répondre aux questions du Lampiste. Par exemple&nbsp;: «&nbsp;Quand vous avez froid, c'est où, en premier&nbsp;?&nbsp;» Les mains, le cou, les pieds, ou «&nbsp;je ne sais pas&nbsp;».</li>
+          <li>Appuyer, ou non, sur le bouton HORS CORPUS.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ce qui vous échappe</h4>
+        <ul>
+          <li>Le déroulé de la journée&nbsp;: les lieux, les rencontres, l'ordre des scènes.</li>
+          <li>Le regard du Lampiste. Il vous suit partout et commente tout.</li>
+          <li>Ce que la Compagnie fait de vos gestes. Même votre refus a un prix.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:1.4rem">Dans le jeu, le Lampiste est matérialisé&nbsp;: on le voit, intégré au gilet de Marie. Il est là pour donner ce sentiment d'être suivie, accompagnée et surveillée, et pour donner un visage à l'IA.</p>
+
+    <h3 style="margin-top:2.5rem">La nouvelle et le jeu&nbsp;: deux journées différentes</h3>
+    <ul class="diff">
+      <li class="h"><span class="k">&nbsp;</span><span class="a">Dans la nouvelle</span><span class="b">Dans le jeu</span></li>
+      <li><span class="k">La lampe</span><span class="a">Une voix calme, à qui on ne répond jamais.</span><span class="b">Le Lampiste parle, pose des questions et doute&nbsp;: «&nbsp;Est-ce que je vous fais peur&nbsp;?&nbsp;»</span></li>
+      <li><span class="k">La mission</span><span class="a">Mission 278 à Anzin – Arenberg, 18 points, 6 km à pied.</span><span class="b">Cuisiner sans recette, 1,90&nbsp;€. Plus 30 centimes pour une hésitation.</span></li>
+      <li><span class="k">Ahmed</span><span class="a">Un voisin assis sur un banc, jauge à 3&nbsp;%.</span><span class="b">L'ancien chauffeur de la ligne 1. Le bus roule seul, il a appris sur lui. Indice&nbsp;: 0,07.</span></li>
+      <li><span class="k">Près de l'école</span><span class="a">Les «&nbsp;gris&nbsp;» se reposent sur les bancs.</span><span class="b">Le café de Jo, à 200 mètres de l'école, là où la loi interdit de filmer.</span></li>
+      <li><span class="k">La mémoire</span><span class="a">Lucienne et la vraie lampe n°&nbsp;4127.</span><span class="b">Marcel, une vieille voix sur cassette, raconte le jeton et la lampe.</span></li>
+      <li><span class="k">La grève</span><span class="a">À 13 h, la Basly&nbsp;: ouvrir et fermer la même porte.</span><span class="b">Le soir, Nadia&nbsp;: le bras devant, la main ouverte, puis la main sur le cœur, comme le jeton.</span></li>
+      <li><span class="k">Le prix du refus</span><span class="a">14,80&nbsp;€.</span><span class="b">48&nbsp;€, «&nbsp;plus que ma journée&nbsp;».</span></li>
+    </ul>
+
+    <div class="jeu-grid">
+      <div>
+        <h3>Des voix et des sous-titres</h3>
+        <p>Le jeu est entièrement sous-titré. Les personnages parlent&nbsp;: la lampe a une voix générée par IA, les humains sont joués par de vraies voix.</p>
+        <ul class="voix">
+          <li><span><strong>L'introduction du jeu</strong></span><span class="v">Maxime Lopez</span></li>
+          <li><span><strong>Le Lampiste</strong>, l'IA de la lampe-œil</span><span class="v ia">Voix générée par IA</span></li>
+          <li><span><strong>Marie</strong>, ses pensées (son carnet)</span><span class="v">Jeanne Etoundi</span></li>
+          <li><span><strong>Ahmed</strong>, ancien chauffeur de la ligne 1</span><span class="v">Kalidou Ndieng</span></li>
+          <li><span><strong>Jo</strong>, le patron du café près de l'école</span><span class="v">Xiayang Han</span></li>
+          <li><span><strong>Nadia</strong>, qui lance le rassemblement au chevalement</span><span class="v">Anta Kebé</span></li>
+          <li><span>Marcel, une petite fille, un homme dans la foule, la voix de la pub</span><span class="v">Voix humaines</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Écran ou casque&nbsp;?</h3>
+        <p>Le casque de réalité virtuelle n'est pas obligatoire. Vous pouvez vivre toute la journée de Marie depuis votre ordinateur.</p>
+        <p class="tip">Une petite note honnête&nbsp;: j'ai essayé de vivre l'expérience avec un casque, grâce à Meta Horizon Link, mais le logiciel a refusé mon ordinateur. Je n'ai donc pas pu vérifier moi-même le jeu avec un vrai casque.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band monde" id="demarche" aria-labelledby="d-t">
+  <div class="wrap">
+    <p class="hand">Comment ce projet a été construit</p>
+    <h2 id="d-t">La démarche du projet</h2>
+    <p class="lead">HORS CORPUS est un projet de design prospectif. Le but n'est pas de prédire l'avenir, mais de fabriquer un futur assez concret pour qu'on puisse en discuter.</p>
+
+    <h3 style="margin-top:2rem">Les objectifs</h3>
+    <ul class="obj-list">
+      <li><b>Questionner</b><span>La place de l'humain dans une société où l'IA a besoin de nos gestes&nbsp;: surveillance, valeur du travail, liberté, marchandisation de nos comportements.</span></li>
+      <li><b>Rendre concret</b><span>Donner une forme à ce futur avec des objets, une application, un récit et une expérience à vivre, pour que chacun puisse s'y projeter.</span></li>
+      <li><b>Ancrer dans un territoire</b><span>Relier ce futur à l'histoire du bassin minier de Valenciennes&nbsp;: hier on vendait la force de son corps, demain ce qu'il a d'imprévisible.</span></li>
+    </ul>
+
+    <h3 style="margin-top:2.6rem">La méthode, étape par étape</h3>
+    <ol class="method">
+      <li><div><b>Une question de départ</b><span>Et si l'IA avait tellement besoin de données humaines que notre quotidien devenait une ressource économique&nbsp;?</span></div></li>
+      <li><div><b>La recherche</b><span>Des projets de design fiction sur l'IA, comme utop/dystop(IA), l'histoire de la mine (lampisterie, grève d'Anzin, Arenberg) et des œuvres en réalité virtuelle. Toutes les sources sont dans les références, plus bas.</span></div></li>
+      <li><div><b>Construire le monde</b><span>Inventer ses règles&nbsp;: la Compagnie du Réel, le revenu de contribution, la jauge de demi-vie de l'originalité, les zones saturées et interdites.</span></div></li>
+      <li><div><b>Écrire le récit</b><span>La nouvelle HORS CORPUS&nbsp;: une journée de Marie, ses rencontres, la grève et le paradoxe final.</span></div></li>
+      <li><div><b>Matérialiser</b><span>La maquette en carton de la lampe-œil, le gilet Corpus, l'application LA VEINE et la carte officielle du Valenciennois.</span></div></li>
+      <li><div><b>Faire vivre l'expérience</b><span>Un projet de réalité virtuelle sous Unity, avec un script, des voix humaines, une voix d'IA pour le Lampiste et des sous-titres.</span></div></li>
+      <li><div><b>Transmettre</b><span>Ce site, pour présenter le projet, sa recherche et ses résultats à la promotion suivante.</span></div></li>
+    </ol>
+
+    <h3 style="margin-top:2.6rem">Les résultats</h3>
+    <div class="results">
+      <div class="res"><span class="tag">Terminé</span><b>La nouvelle</b><span>Un récit en sept moments, à lire en entier.</span><a href="#histoire">Lire l'histoire</a></div>
+      <div class="res"><span class="tag">Terminé</span><b>L'application LA VEINE</b><span>L'interface des contributeurs, avec ses missions et sa jauge.</span><a href="https://aichaboye.github.io/La-Veine/" target="_blank" rel="noopener">Ouvrir LA VEINE ↗</a></div>
+      <div class="res"><span class="tag">Terminé</span><b>Le jeu en réalité virtuelle</b><span>Un jeudi d'octobre 2041, jouable en ligne, sans casque.</span><a href="#jeu">Jouer</a></div>
+      <div class="res"><span class="tag">Terminé</span><b>Les objets</b><span>La maquette de la lampe-œil, le gilet Corpus et la carte officielle.</span><a href="#objets">Voir les objets</a></div>
+      <div class="res"><span class="tag todo">À venir</span><b>L'affiche</b><span>La publicité de la Compagnie du Réel&nbsp;: «&nbsp;Parce que vous êtes unique. … Encore un peu.&nbsp;»</span></div>
+    </div>
+    <p style="margin-top:2rem"><strong>Ce que le projet montre&nbsp;:</strong> plus on cherche à être original pour gagner sa vie, plus on apprend à la machine à nous imiter. Même le refus devient une donnée. HORS CORPUS pose alors une question&nbsp;: aurons-nous encore le droit de ne rien produire, et simplement de vivre&nbsp;?</p>
+    <p class="src">Limite connue&nbsp;: le jeu n'a pas pu être testé avec un vrai casque de réalité virtuelle.</p>
+  </div>
+</section>
+
+<section class="band" id="references" aria-labelledby="r-t">
+  <div class="wrap">
+    <p class="hand">Ce qui a nourri le projet</p>
+    <h2 id="r-t">Références</h2>
+    <p class="lead">Les projets, les œuvres et les faits historiques sur lesquels je me suis appuyée pour imaginer HORS CORPUS.</p>
+
+    <div class="refs-group">
+      <h3>Design fiction</h3>
+      <div class="refs">
+        <article class="ref">
+          <p class="meta">Design fiction · Studio Design Friction et Stereolux (Laboratoire Arts &amp; Technologies), Nantes · 2017-2018</p>
+          <h3>utop/dystop(IA)</h3>
+          <p>Une série de scénarios de design fiction qui imaginent l'intelligence artificielle dans la vie de tous les jours, pour en débattre les enjeux économiques, sociaux et culturels. Le projet a donné un livre numérique, une vidéo et des modèles pour écrire ses propres scénarios.</p>
+          <p class="why">ce que j'en retiens&nbsp;: parler de l'IA à l'échelle du quotidien, avec des objets et des récits qui ouvrent le débat</p>
+          <a href="http://design-friction.com/utopdystopia/" target="_blank" rel="noopener">Voir le projet ↗</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="refs-group">
+      <h3>Réalité virtuelle</h3>
+      <div class="refs">
+        <article class="ref">
+          <p class="meta">Documentaire en réalité virtuelle · Nicolas Champeaux et Gilles Porte · 2018</p>
+          <h3>Accused #2&nbsp;: Walter Sisulu</h3>
+          <p>À partir des archives sonores du procès de Rivonia (1963-1964), le spectateur se retrouve face à Walter Sisulu et au procureur qui l'interroge.</p>
+          <p class="why">ce que j'en retiens&nbsp;: de vraies voix, et un spectateur placé au cœur de la scène</p>
+          <a href="https://www.unifrance.org/film/47720/accused-2-walter-sisulu" target="_blank" rel="noopener">Fiche de l'œuvre ↗</a>
+        </article>
+        <article class="ref">
+          <p class="meta">Expérience en réalité virtuelle · collectif INVIVO, réalisation Julien Dubuc · 2021</p>
+          <h3>Les Aveugles</h3>
+          <p>D'après la pièce de Maurice Maeterlinck. Douze aveugles attendent leur guide dans une forêt, sous un ciel étoilé, et essaient de se comprendre.</p>
+          <p class="why">ce que j'en retiens&nbsp;: un monde que l'on habite plutôt qu'un film que l'on regarde</p>
+          <a href="https://www.unifrance.org/film/55556/les-aveugles" target="_blank" rel="noopener">Fiche de l'œuvre ↗</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="refs-group">
+      <h3>Histoire du bassin minier</h3>
+      <p style="margin-top:.6rem;color:var(--soft)">Le futur de HORS CORPUS est inventé, mais il repose sur des choses qui ont vraiment existé.</p>
+      <div class="refs">
+        <article class="ref">
+          <p class="meta">Pratique minière · XIX<sup>e</sup>-XX<sup>e</sup> siècles</p>
+          <h3>La lampisterie et le jeton</h3>
+          <p>Avant de descendre, chaque mineur échangeait un jeton à son numéro contre sa lampe. Le soir, il la rendait et reprenait son jeton. On savait ainsi qui était au fond et qui était remonté.</p>
+          <p class="why">dans le projet&nbsp;: la lampe-œil, le matricule 0873, le nom du Lampiste et le geste «&nbsp;main sur le cœur, comme le jeton&nbsp;»</p>
+        </article>
+        <article class="ref">
+          <p class="meta">Événement historique · février à avril 1884</p>
+          <h3>La grève des mineurs d'Anzin</h3>
+          <p>Une grève de 56 jours contre la Compagnie des mines d'Anzin. Émile Basly, qui avait fondé le syndicat des mineurs en 1883, en est une figure. La compagnie ne cède pas, mais la même année, la loi Waldeck-Rousseau autorise les syndicats.</p>
+          <p class="why">dans le projet&nbsp;: la Basly dans la nouvelle, Nadia et ses «&nbsp;cinquante-six jours&nbsp;» dans le jeu</p>
+          <a href="https://en.wikipedia.org/wiki/Anzin_miners%27_strike" target="_blank" rel="noopener">En savoir plus ↗</a>
+        </article>
+        <article class="ref">
+          <p class="meta">Roman · Émile Zola · 1885</p>
+          <h3>Germinal</h3>
+          <p>Zola est venu à Anzin pendant la grève de 1884 pour se documenter. Son roman raconte la vie des mineurs et leur lutte.</p>
+          <p class="why">dans le projet&nbsp;: raconter un système à travers la journée d'une personne ordinaire</p>
+        </article>
+        <article class="ref">
+          <p class="meta">Patrimoine · Wallers-Arenberg</p>
+          <h3>Le site minier d'Arenberg</h3>
+          <p>La fosse a fermé en 1989. Ses trois chevalements sont toujours debout. Depuis 2012, le Bassin minier du Nord-Pas-de-Calais est inscrit au patrimoine mondial de l'UNESCO.</p>
+          <p class="why">dans le projet&nbsp;: le lieu du rassemblement, une zone «&nbsp;sans fonction&nbsp;» où la caméra doit s'éteindre</p>
+          <a href="https://whc.unesco.org/fr/list/1360/" target="_blank" rel="noopener">Bassin minier, UNESCO ↗</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="end">Hors corpus</p>
+      <p>Design prospectif · Master 2 Humanités numériques, Valenciennes</p>
+    </div>
+    <p><a href="https://aichaboye.github.io/La-Veine/" target="_blank" rel="noopener">Découvrir l'application LA VEINE ↗</a></p>
+  </div>
+</footer>
+
+<dialog id="a11y" aria-labelledby="a11y-t">
+  <div class="dlg">
+    <div class="dlg-top"><h2 id="a11y-t">Accessibilité</h2><button class="x" type="button" id="a11y-close" aria-label="Fermer">×</button></div>
+    <p style="color:var(--soft);font-size:.95rem;margin:0">Réglez le site comme il vous convient. Vos choix sont gardés sur cet appareil.</p>
+
+    <fieldset><legend id="sz-l">Taille du texte</legend>
+      <div class="size">
+        <button type="button" id="sz-down" aria-label="Réduire le texte">A−</button>
+        <input type="range" id="sz" min="90" max="160" step="10" value="100" aria-labelledby="sz-l">
+        <button type="button" id="sz-up" aria-label="Agrandir le texte">A+</button>
+        <output id="sz-o" for="sz">100&nbsp;%</output>
+      </div>
+    </fieldset>
+    <fieldset><legend>Police</legend>
+      <div class="seg" data-k="font">
+        <button type="button" data-v="" aria-pressed="true">Classique</button>
+        <button type="button" data-v="hyper" style="font-family:'Atkinson Hyperlegible',sans-serif">Très lisible</button>
+        <button type="button" data-v="dys" style="font-family:'OpenDyslexic',sans-serif">Dyslexie</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Mode</legend>
+      <div class="seg" data-k="mode">
+        <button type="button" data-v="" aria-pressed="true">Automatique</button>
+        <button type="button" data-v="light">Jour</button>
+        <button type="button" data-v="dark">Nuit</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Couleurs</legend>
+      <div class="seg" data-k="contrast">
+        <button type="button" data-v="" aria-pressed="true">Rose doux</button>
+        <button type="button" data-v="high">Contraste renforcé</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Espacement du texte</legend>
+      <div class="seg" data-k="spacing">
+        <button type="button" data-v="" aria-pressed="true">Normal</button>
+        <button type="button" data-v="wide">Aéré</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Animations</legend>
+      <div class="seg" data-k="motion">
+        <button type="button" data-v="" aria-pressed="true">Activées</button>
+        <button type="button" data-v="off">Désactivées</button>
+      </div>
+    </fieldset>
+    <button class="reset" type="button" id="a11y-reset">Tout remettre par défaut</button>
+  </div>
+</dialog>
+
+<script>
+{
+const root=document.documentElement;
+const KEY='horscorpus-a11y';
+let prefs={size:100,font:'',mode:'',contrast:'',spacing:'',motion:''};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+
+const dlg=document.getElementById('a11y');
+const sz=document.getElementById('sz');
+const szo=document.getElementById('sz-o');
+
+function apply(){
+  root.style.setProperty('--scale',prefs.size/100);
+  for(const k of ['font','mode','contrast','spacing','motion']){
+    if(prefs[k])root.dataset[k]=prefs[k];else delete root.dataset[k];
+    document.querySelectorAll('.seg[data-k="'+k+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===prefs[k]));
+  }
+  sz.value=prefs.size;szo.textContent=prefs.size+' %';
+  try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch(e){}
+}
+document.getElementById('a11y-open').addEventListener('click',()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+document.getElementById('a11y-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+sz.addEventListener('input',()=>{prefs.size=+sz.value;apply()});
+document.getElementById('sz-down').addEventListener('click',()=>{prefs.size=Math.max(90,prefs.size-10);apply()});
+document.getElementById('sz-up').addEventListener('click',()=>{prefs.size=Math.min(160,prefs.size+10);apply()});
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prefs[g.dataset.k]=b.dataset.v;apply()}));
+document.getElementById('a11y-reset').addEventListener('click',()=>{prefs={size:100,font:'',mode:'',contrast:'',spacing:'',motion:''};apply()});
+apply();
+
+/* carnet */
+const carnet=document.getElementById('carnet');
+const pages=[...carnet.querySelectorAll('.page')];
+const clock=[...document.querySelectorAll('#clock button')];
+let cur=0;
+function go(i){cur=Math.max(0,Math.min(pages.length-1,i));carnet.scrollTo({left:pages[cur].offsetLeft-carnet.offsetLeft,behavior:'smooth'});mark(cur)}
+function mark(i){clock.forEach((b,j)=>b.setAttribute('aria-current',j===i))}
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+clock.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+carnet.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+let st;
+carnet.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const x=carnet.scrollLeft;let best=0,d=1e9;pages.forEach((p,j)=>{const dd=Math.abs(p.offsetLeft-carnet.offsetLeft-x);if(dd<d){d=dd;best=j}});cur=best;mark(cur)},90)});
+
+/* œil qui suit */
+const iris=document.getElementById('iris');
+const svg=iris.ownerSVGElement;
+window.addEventListener('pointermove',e=>{
+  if(root.dataset.motion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=svg.getBoundingClientRect();
+  const cx=r.left+r.width*386/540,cy=r.top+r.height*212/470;
+  const dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy)||1,m=Math.min(22,len/12);
+  iris.setAttribute('transform','translate('+(dx/len*m).toFixed(1)+' '+(dy/len*m).toFixed(1)+')');
+},{passive:true});
+
+/* paradoxe */
+const gestes=[
+  {n:'Marcher sur la Place d’Armes',v:2},
+  {n:'Sauter dans une flaque',v:24},
+  {n:'Ouvrir et fermer une porte',v:16},
+  {n:'Dessiner un escargot à la craie',v:30}
+];
+gestes.forEach(g=>{g.v0=g.v;g.k=0});
+let pts=0,on=true;
+const box=document.getElementById('gestes'),log=document.getElementById('log');
+const rec=document.getElementById('rec'),recT=document.getElementById('rec-t'),hc=document.getElementById('hc');
+let ml=0;
+function fmt(v){return v<1?'presque rien':Math.round(v)+' pts'}
+function draw(){
+  box.innerHTML=gestes.map((g,i)=>'<button type="button" data-i="'+i+'"'+(on?'':' disabled')+'>'+g.n+'<span>vaut '+fmt(g.v)+'</span></button>').join('');
+  document.getElementById('pts').style.width=Math.min(100,pts/3)+'%';
+  document.getElementById('pts-v').textContent=pts+' pts';
+  document.getElementById('ml').style.width=ml+'%';
+  document.getElementById('ml-v').textContent=ml+' %';
+  rec.classList.toggle('off',!on);
+  recT.textContent=on?'Captation en cours':'Volet fermé';
+  hc.textContent=on?'HORS CORPUS':'Rouvrir l’œil';
+}
+function learned(){const k=gestes.reduce((s,g)=>s+g.k,0);return Math.min(100,Math.round(k*7))}
+box.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!on)return;
+  const g=gestes[+b.dataset.i];const gain=Math.round(g.v);
+  pts+=gain;g.k++;g.v=g.v/2;ml=Math.max(ml,learned());
+  log.textContent=g.k===1
+    ?g.n+' : +'+gain+' pts. Geste enregistré. La prochaine fois, il vaudra '+fmt(g.v)+'.'
+    :g.n+', encore : +'+gain+' pts. Redondance détectée. Suggestion : changez de geste.';
+  draw();
+});
+let t;
+hc.addEventListener('click',()=>{
+  clearTimeout(t);
+  if(on){
+    on=false;draw();
+    log.textContent='Interruption volontaire. Cette période ne pourra pas être valorisée. Perte estimée : −14,80 €.';
+    t=setTimeout(()=>{pts+=212;ml=Math.min(100,ml+25);draw();log.textContent='Bravo. Votre refus est un événement rare, très précieux pour les modèles de la Compagnie : +212 points. Même votre absence est devenue une donnée.'},2600);
+  }else{
+    on=true;gestes.forEach(g=>{g.v=g.v0;g.k=0});pts=0;ml=0;draw();
+    log.textContent='Bonjour. Aujourd’hui est une belle journée pour contribuer.';
+  }
+});
+draw();
+
+/* jeu en ligne */
+const GAME_URL='https://play.unity.com/en/games/b7d56c32-e312-416b-9366-888ee7031fed/hors-corpus'; // lien de la page du jeu
+const EMBED_URL='https://play.unity.com/api/v1/games/game/b7d56c32-e312-416b-9366-888ee7031fed/build/latest/frame'; // version à afficher dans la page
+const game=document.getElementById('game'),play=document.getElementById('game-play'),tab=document.getElementById('game-tab'),note=document.getElementById('game-note');
+if(GAME_URL){tab.href=GAME_URL}else{play.disabled=true;play.setAttribute('aria-disabled','true');play.textContent='Jeu bientôt disponible ici';tab.hidden=true;note.textContent='Le lien du jeu n’est pas encore ajouté au site. Les boutons s’activeront dès qu’il le sera.';}
+tab.addEventListener('click',e=>{if(!GAME_URL)e.preventDefault()});
+const poster=document.getElementById('game-poster'),ctrl=document.getElementById('game-ctrl'),pauseBtn=document.getElementById('game-pause'),wrap=document.getElementById('game-wrap');
+let frame=null,pauseBox=null;
+function setPause(on){
+  if(!frame)return;
+  frame.style.display=on?'none':'';
+  if(on){
+    pauseBox=document.createElement('div');pauseBox.className='paused';
+    pauseBox.innerHTML='<div><h3 style="color:#f9e2ea">Jeu en pause</h3><p>Vous reprendrez là où vous en étiez.</p><button class="btn main" type="button">▶&nbsp;Reprendre</button></div>';
+    pauseBox.querySelector('button').addEventListener('click',()=>setPause(false));
+    game.append(pauseBox);pauseBox.querySelector('button').focus();
+  }else if(pauseBox){pauseBox.remove();pauseBox=null;frame.focus()}
+  pauseBtn.setAttribute('aria-pressed',on);
+  pauseBtn.innerHTML=on?'▶&nbsp;Reprendre':'❚❚&nbsp;Pause';
+}
+play.addEventListener('click',()=>{
+  if(!GAME_URL)return;
+  frame=document.createElement('iframe');
+  frame.src=EMBED_URL||GAME_URL;frame.title='Jeu Un jeudi d’octobre 2041';frame.allow='fullscreen; autoplay; gamepad; xr-spatial-tracking';frame.allowFullscreen=true;
+  game.replaceChildren(frame);frame.focus();ctrl.hidden=false;
+});
+pauseBtn.addEventListener('click',()=>setPause(pauseBtn.getAttribute('aria-pressed')!=='true'));
+document.getElementById('game-stop').addEventListener('click',()=>{
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  frame=null;pauseBox=null;setTimeout(()=>{},0);
+  game.replaceChildren(poster);ctrl.hidden=true;pauseBtn.setAttribute('aria-pressed','false');pauseBtn.innerHTML='❚❚&nbsp;Pause';play.focus();
+});
+document.getElementById('game-full').addEventListener('click',()=>{
+  try{if(document.fullscreenElement)document.exitFullscreen();else (wrap.requestFullscreen||wrap.webkitRequestFullscreen).call(wrap)}catch(e){}
+});
+}
+</script>
+</body>
+</html>
