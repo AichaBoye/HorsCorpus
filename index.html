@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hors corpus</title>
-<meta name="claude:search" content="Site de présentation d'un projet de design fiction, avec une carte schématique des zones : une journée dans la vie d'une contributrice en 2041, payée pour que ses gestes nourrissent une intelligence artificielle. On lit l'histoire en sept moments, on essaie une petite démonstration de la jauge d'originalité, on découvre les références et on arrive au jeu en réalité virtuelle, jouable en ligne. Style carnet illustré, rose clair, avec un panneau d'accessibilité.">
 <meta name="description" content="HORS CORPUS : un projet de design prospectif. Valenciennes, 2041. Et si notre quotidien devenait une ressource économique pour l'intelligence artificielle ?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +29,6 @@
   --title:'Gloock',Georgia,serif;
   --hand:'Caveat','Segoe Print',cursive;
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 :root[data-mode=light]{color-scheme:light}
 :root[data-mode=dark]{color-scheme:dark}
 :root[data-contrast=high]{
@@ -40,7 +37,7 @@
   --accent:light-dark(#9b0040,#ffd0e2);--brass:light-dark(#5a3a00,#ffe08a);--line:light-dark(#000000,#ffffff);
 }
 :root[data-contrast=high] body{background-image:none}
-:root[data-contrast=high] .card,:root[data-contrast=high] .notif,:root[data-contrast=high] .term{border:2px solid var(--ink)}
+:root[data-contrast=high] .page,:root[data-contrast=high] .obj,:root[data-contrast=high] .res,:root[data-contrast=high] .notif,:root[data-contrast=high] .term{border:2px solid var(--ink)}
 :root[data-font=hyper]{--body:'Atkinson Hyperlegible',system-ui,sans-serif;--title:'Atkinson Hyperlegible',system-ui,sans-serif;--hand:'Atkinson Hyperlegible',sans-serif}
 :root[data-font=dys]{--body:'OpenDyslexic','Atkinson Hyperlegible',sans-serif;--title:'OpenDyslexic','Atkinson Hyperlegible',sans-serif;--hand:'OpenDyslexic',sans-serif}
 :root[data-spacing=wide] body{line-height:1.95;letter-spacing:.035em;word-spacing:.12em}
@@ -90,7 +87,7 @@ nav a:hover{background:var(--paper)}
 .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.7rem 1.35rem;border-radius:99px;font:700 1rem var(--body);text-decoration:none;cursor:pointer;border:2px solid var(--ink)}
 .btn.main{background:var(--ink);color:var(--bg)}
-.btn.main:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main:hover{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#2a1820)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--paper)}
 .scene{position:relative}
@@ -117,7 +114,7 @@ nav a:hover{background:var(--paper)}
 .clock button{display:block;width:100%;min-height:44px;padding:.55rem .8rem .3rem;background:none;border:0;border-left:1px dashed var(--line);color:var(--soft);font:600 .9rem var(--body);text-align:left;cursor:pointer;white-space:nowrap}
 .clock li:first-child button{border-left:0}
 .clock button[aria-current=true]{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
-.carnet{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1.4rem;scrollbar-color:var(--line) transparent}
+.carnet{position:relative;display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1.4rem;scrollbar-color:var(--line) transparent}
 .page{flex:0 0 min(88%,430px);scroll-snap-align:start;background:var(--paper);border-radius:6px;padding:1.6rem 1.5rem 1.4rem;box-shadow:0 1px 0 var(--line),6px 8px 0 color-mix(in srgb,var(--plum) 14%,transparent);position:relative;display:flex;flex-direction:column}
 .page:nth-child(odd){transform:rotate(-.6deg)}
 .page:nth-child(even){transform:rotate(.5deg)}
@@ -192,7 +189,7 @@ details.full[open]{padding-bottom:1.4rem}
 .lampes{background:var(--lilac)}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:stretch;margin-top:2rem}
 .duo article{background:var(--paper);border-radius:6px;padding:1.5rem}
-.plaque{display:inline-block;font-family:var(--title);font-size:1.6rem;background:var(--brass-bg);color:#2a1a08;padding:.15rem .9rem;border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);margin-bottom:.8rem}
+.plaque{display:inline-block;font-family:var(--title);font-size:1.6rem;background:#e9c879;color:#2a1a08;padding:.15rem .9rem;border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);margin-bottom:.8rem}
 .vs{align-self:center;font-family:var(--hand);font-size:2rem;color:var(--plum)}
 .duo h3{font-size:1.35rem}
 .duo p:last-child{margin:0}
@@ -211,12 +208,12 @@ details.full[open]{padding-bottom:1.4rem}
 .jeu{background:var(--ink);color:var(--bg)}
 .jeu h2,.jeu h3{color:var(--bg)}
 .jeu .lead,.jeu p{color:color-mix(in srgb,var(--bg) 85%,var(--ink))}
-.jeu a{color:var(--plum);color:light-dark(#ffb3cd,#8a1a48)}
+.jeu a{color:light-dark(#ffb3cd,#8a1a48)}
 .jeu-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);margin-top:2rem;align-items:start}
 .voix{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.55rem}
 .voix li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.55rem 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink))}
 .voix .v{font-size:.9rem;font-weight:700;padding:.1rem .6rem;border-radius:99px;background:color-mix(in srgb,var(--bg) 15%,var(--ink))}
-.voix .v.ia{background:var(--accent);color:#fff}
+.voix .v.ia{background:var(--accent);color:light-dark(#fff,#2a1820)}
 .tip{margin-top:1.4rem;padding:1rem 1.1rem;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--bg) 40%,var(--ink))}
 @media (max-width:860px){.jeu-grid{grid-template-columns:1fr}}
 
@@ -277,7 +274,7 @@ details.full[open]{padding-bottom:1.4rem}
 .res b{font-family:var(--title);font-weight:400;font-size:1.2rem}
 .res span{color:var(--soft);font-size:.96rem}
 .res a{margin-top:auto;font-weight:700}
-.res .tag{margin:0}
+.res .tag{margin:0;align-self:flex-start}
 .res .tag.todo{background:var(--bg);color:var(--soft)}
 .refs-group{margin-top:2.6rem}
 .refs-group > h3{font-size:1.6rem;margin-bottom:0}
@@ -313,7 +310,7 @@ legend{font-weight:700;margin-bottom:.45rem;padding:0}
 html, body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip; /* "clip" et non "hidden" : sinon l'en-tête collant (sticky) ne colle plus */
 }
 body {
   -webkit-text-size-adjust: 100%;
@@ -363,12 +360,12 @@ nav {
 @media (max-width: 760px) {
   .band {
     padding-block: 2.6rem;
-    padding-inline: max(1rem, env(safe-area-inset-left));
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   }
 
   .top {
     gap: .65rem;
-    padding: .55rem max(1rem, env(safe-area-inset-left));
+    padding: .55rem max(1rem, env(safe-area-inset-right)) .55rem max(1rem, env(safe-area-inset-left));
   }
 
   .logo {
@@ -391,7 +388,7 @@ nav {
 
   .hero {
     grid-template-columns: 1fr;
-    padding: 2rem max(1rem, env(safe-area-inset-left)) 2.6rem;
+    padding: 2rem max(1rem, env(safe-area-inset-right)) 2.6rem max(1rem, env(safe-area-inset-left));
   }
 
   .scene {
@@ -496,7 +493,7 @@ nav {
   }
 
   footer {
-    padding-inline: max(1rem, env(safe-area-inset-left));
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   }
 }
 
@@ -735,6 +732,19 @@ nav {
   }
 }
 
+/* ============================================================
+   CORRECTIONS
+   ============================================================ */
+/* Quand le jeu tourne, on garde un format paysage (16:9) sur téléphone */
+@media (max-width: 760px) {
+  .game.is-playing { aspect-ratio: 16 / 9; min-height: 0; }
+}
+/* Tableau nouvelle / jeu sur petit écran : chaque case dit d'où elle vient */
+@media (max-width: 480px) {
+  .diff .h { display: none; }
+  .diff li:not(.h) .a::before { content: "Dans la nouvelle : "; font-weight: 700; }
+  .diff li:not(.h) .b::before { content: "Dans le jeu : "; font-weight: 700; }
+}
 </style>
 </head>
 <body>
@@ -771,8 +781,8 @@ nav {
   <div>
     <p class="kicker">Un projet de design fiction</p>
     <h1 id="titre">Hors corpus</h1>
-    <p class="lead">Et si, en 2041, les machines avaient tout appris de nous ? Nos mots, nos gestes, nos habitudes, nos rêves même. Elles savaient presque tout reproduire. Presque tout prévoir. Mais il leur échappait encore une chose : l’imprévisible. Ce petit quelque chose qui fait qu’un être humain peut, à tout instant, surprendre le monde. Alors, pour la première fois, nous avons été payés non plus pour travailler, mais pour vivre. Pour rire, hésiter, aimer, nous tromper… simplement pour être humains, sous les yeux des machines.</p>
-    <p class="sub">Ce site vous invite à découvrir ce monde à travers le quotidien d’une contributrice nommée Marie, avant de vous plonger, dans un jeux en réalité virtuelle, dans une journée de sa vie.</p>
+    <p class="lead">Et si, en 2041, les machines avaient tout appris de nous&nbsp;? Nos mots, nos gestes, nos habitudes, et même nos rêves. Elles sauraient presque tout reproduire, presque tout prévoir. Mais une chose leur échapperait encore&nbsp;: l’imprévisible. Ce petit quelque chose qui permet à un être humain, à tout instant, de surprendre le monde. Alors, pour la première fois, nous serions payés non plus pour travailler, mais pour vivre. Pour rire, hésiter, aimer, nous tromper… simplement pour être humains, sous les yeux des machines.</p>
+    <p class="sub">Ce site vous invite à découvrir ce monde à travers le quotidien d’une contributrice nommée Marie, avant de vous plonger dans une journée de sa vie grâce à un jeu en réalité virtuelle.</p>
     <div class="btns">
       <a class="btn main" href="#histoire">Commencer la journée</a>
       <a class="btn ghost" href="#jeu">Jouer directement</a>
@@ -840,13 +850,13 @@ nav {
 
       <!-- annotations à la main -->
       <g font-family="Caveat, cursive" fill="var(--plum)" font-size="24">
-        <text x="12" y="40">1884 · elle comptait</text>
+        <text x="12" y="40">XX<tspan dy="-8" font-size="16">e</tspan><tspan dy="8"> siècle · elle comptait</tspan></text>
         <text x="40" y="66">les vivants</text>
         <path d="M70 74 q10 40 56 52" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round"/>
         <path d="M118 120 l9 6 -10 4" fill="none" stroke="var(--plum)" stroke-width="2" stroke-linecap="round"/>
         <text x="228" y="440" fill="var(--bg)">2041 · elle compte les surprises</text>
-        <path d="M410 432 q40 -6 44 -60" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M447 378 l7 -8 6 9" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M486 432 q6 -30 -30 -38" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M464 388 l-8 6 8 7" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
       </g>
     </svg>
   </div>
@@ -890,18 +900,18 @@ nav {
       <li><button type="button" data-i="6">21 h</button></li>
     </ol>
 
-    <div class="carnet" id="carnet" tabindex="0" aria-label="Les sept moments de l'histoire, faites défiler sur le côté">
+    <div class="carnet" id="carnet" role="region" tabindex="0" aria-label="Les sept moments de l'histoire, faites défiler sur le côté">
       <article class="page">
         <div class="hour">6 h 40</div>
         <h3>La lampe</h3>
-        <p>Sur la table de nuit, la lampe s'allume toute seule. Ce n'est pas une vraie lampe&nbsp;: c'est un disque gris avec un œil de verre. Marie enfile son gilet, matricule 0873. Elle repense à sa grand-mère Lucienne, qui garde la vraie lampe de mineur de son père et qui lui disait souvent :</p>
-        <blockquote>«&nbsp;qu'avant, ces matricules servait à comptaient les vivants. Mais, que pour nous elles servent à comptez les surprises.&nbsp;»</blockquote>
+        <p>Sur la table de nuit, la lampe s'allume toute seule. Ce n'est pas une vraie lampe&nbsp;: c'est un disque gris avec un œil de verre. Marie la fixe sur son gilet, matricule 0873. Elle repense à sa grand-mère Lucienne, qui lui a confié la vraie lampe de mineur de son père. Lucienne lui disait souvent&nbsp;:</p>
+        <blockquote>«&nbsp;Avant, ces matricules servaient à compter les vivants. Mais aujourd'hui, ils servent à compter les surprises.&nbsp;»</blockquote>
         <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Jauge de demi-vie&nbsp;: 61&nbsp;%. Votre originalité a baissé de 4 points cette semaine.</div></div>
       </article>
       <article class="page">
         <div class="hour">7 h 05</div>
         <h3>La mission</h3>
-        <p>Elle reçoit une notification sur son téléphone</p>
+        <p>Elle reçoit une notification sur son téléphone&nbsp;:</p>
         <p>Mission 278&nbsp;: produire une interaction non scénarisée avec un objet de l'espace public, à Anzin. Sur la carte, le centre-ville apparaît en gris foncé&nbsp;: il a déjà été trop filmé. Six kilomètres à pied, frais non remboursés.</p>
         <blockquote>«&nbsp;Refus autorisé&nbsp;: oui. Conséquence du refus&nbsp;: réduction du complément logement.&nbsp;»</blockquote>
         <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Récompense&nbsp;: 18 points. Données demandées&nbsp;: vidéo, mains, trajet, voix.</div></div>
@@ -916,33 +926,31 @@ nav {
       <article class="page">
         <div class="hour">11 h</div>
         <h3>La zone enfant</h3>
-        <p>Près de l’école d’Anzin, l’œil doit se fermer. Chaque fois que Marie s’y rend, elle retrouve un semblant de vie privée. Ici, personne ne la regarde. D’autres comme viennent également s'asseoir ici pour respirer. Une petite fille dessine un escargot à la craie.</p>
+        <p>Près de l’école d’Anzin, l’œil doit se fermer. Chaque fois que Marie s’y rend, elle retrouve un semblant de vie privée. Ici, personne ne la regarde. D’autres comme elle viennent aussi s'asseoir ici pour respirer. Une petite fille dessine un escargot à la craie.</p>
         <blockquote>«&nbsp;Les enfants, c'est notre cathédrale.&nbsp;»</blockquote>
         <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h10" stroke="currentColor" stroke-width="2"/></svg><div><b>Gilet Corpus</b>Zone enfant&nbsp;: capture suspendue. Merci pour votre confiance.</div></div>
       </article>
       <article class="page">
         <div class="hour">13 h</div>
         <h3>Dans la rue</h3>
-        <p>Marie saute dans une flaque, comme une enfant, et elle rit. Le soir : « Geste authentique : +40 points. Ce geste sera proposé demain à d'autres contributeurs. » Son moment à elle devient banal.</p>
-        <blockquote>«&nbsp;Votre dernière activité a été reproduite par 2 304 contributeurs. Merci de votre participation à l'enrichissement des expériences humaines.&nbsp;»</blockquote>
-        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h10" stroke="currentColor" stroke-width="2"/></svg></div>
+        <p>Il a plu. Au milieu de la rue, il y a une grande flaque. Marie ne réfléchit pas&nbsp;: elle saute dedans à pieds joints, comme une enfant, et elle rit. Un vrai rire, qu'elle n'a pas préparé.</p>
+        <blockquote>Elle ne pense ni aux points, ni à la mission. Elle pense à la petite fille et à son escargot.</blockquote>
+        <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>Gilet Corpus</b>Mission 278&nbsp;: validée. Objet de l'espace public&nbsp;: flaque.</div></div>
       </article>
       <article class="page">
         <div class="hour">Le soir</div>
         <h3>Le noir qui parle</h3>
-        <p>Dans le tram, Marie consulte son bilan de la journée. Son saut dans la flaque a été enregistré, analysé et partagé. Des milliers de contributeurs ont déjà reproduit le même geste. Son rire, lui aussi, est devenu un modèle d'expression spontanée.
-
-Elle regarde défiler les statistiques. Ce qui, quelques heures plus tôt, lui appartenait n'est déjà plus à elle.</p>
-        <blockquote>Elle avait sauté dans une flaque pour le plaisir. Demain, ce sera une consigne.</blockquote>
+        <p>Dans le tram, il fait déjà nuit. Dans le noir, la voix du gilet parle&nbsp;:</p>
+        <blockquote>«&nbsp;Votre dernière activité a été reproduite par 2&nbsp;304 contributeurs. Merci de votre participation à l'enrichissement des expériences humaines.&nbsp;»</blockquote>
+        <p>Son saut dans la flaque a été analysé, puis proposé à d'autres contributeurs. Ce qui lui appartenait cet après-midi n'est déjà plus à elle. Elle avait sauté pour le plaisir. Demain, ce sera une consigne.</p>
         <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Bravo, Marie. Récompense exceptionnelle&nbsp;: +40 points.</div></div>
       </article>
       <article class="page">
         <div class="hour">21 h</div>
         <h3>Les deux lampes</h3>
-        <p>De retour chez elle, Marie pose une vieille lampe à côté de son éclairage connecté. Elle tourne la molette. Une petite lumière jaune éclaire la cuisine. Pas de capteur, pas de caméra, pas de notification. Juste une lampe qui éclaire.
-
-Elle s'assoit quelques instants dans cette lumière. Pour la première fois de la journée, elle n'a rien à montrer, rien à produire, rien à partager.</p>
-        <blockquote>«&nbsp;« Et si, demain, je gardais quelque chose pour moi ? »&nbsp;»</blockquote>
+        <p>De retour chez elle, Marie pose la vieille lampe de son arrière-grand-père à côté de la lampe-œil. Elle tourne la molette. Une petite lumière jaune éclaire la cuisine. Pas de capteur, pas de caméra, pas de notification. Juste une lampe qui éclaire.</p>
+        <p>Elle s'assoit dans cette lumière. Pour la première fois de la journée, elle n'a rien à montrer, rien à produire, rien à partager. Sur la chaise, le gilet attend, avec son gros bouton HORS CORPUS.</p>
+        <blockquote>«&nbsp;Et si, demain, je gardais quelque chose pour moi&nbsp;?&nbsp;»</blockquote>
         <div class="notif"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg><div><b>LA VEINE</b>Demain sera une belle journée pour contribuer.</div></div>
       </article>
     </div>
@@ -957,14 +965,14 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
           <p>— Bonjour Marie. Aujourd'hui est une belle journée pour contribuer.</p>
           <p>Marie ne répond pas. On ne répond jamais. Elle regarde le plafond. Dans la cuisine, son téléphone vibre&nbsp;: <em>Jauge de demi-vie&nbsp;: 61&nbsp;%. Votre originalité a baissé de 4 points cette semaine. Suggestion&nbsp;: changez de trajet.</em></p>
           <p>Elle a trente-deux ans. Elle était comptable, avant. Le cabinet a fermé il y a six ans, parce que les machines comptent mieux que les gens. Depuis, elle touche le revenu de contribution&nbsp;: 930 euros par mois, si elle fait ses points. Si elle n'en fait pas assez, la somme baisse, un peu chaque semaine, sans cris, sans lettre. L'application dit seulement&nbsp;: <em>Ajustement de votre revenu&nbsp;: −14,80&nbsp;€.</em></p>
-          <p>Elle enfile le gilet gris. Les épaulettes, les bracelets, la barre de lumière sur la poitrine, la lampe-œil fixée au gilet. Au centre du gilet, une petite plaque en laiton avec un numéro&nbsp;: 0873. Dans la rue, on dit&nbsp;: «&nbsp;Elle est en gris&nbsp;», comme on disait autrefois d'un ouvrier&nbsp;: «&nbsp;Il est en bleu.&nbsp;»</p>
-          <p>Sur l'étagère de l'entrée, il y a une vraie lampe, en métal cabossé, avec un crochet et une plaque de laiton&nbsp;: numéro 4127. C'était celle du père de Lucienne, sa grand-mère, qui a été mineur au fond pendant trente ans. Lucienne la lui a confiée.</p>
+          <p>Elle enfile le gilet gris&nbsp;: les épaulettes, les bracelets, la barre de lumière sur la poitrine. Elle décroche la lampe-œil de la table de nuit et la fixe sur le côté du gilet. De l'autre côté, il y a un gros bouton marqué HORS CORPUS. Elle ne l'a jamais touché. Au centre du gilet, une petite plaque en laiton porte un numéro&nbsp;: 0873. Dans la rue, on dit&nbsp;: «&nbsp;Elle est en gris&nbsp;», comme on disait autrefois d'un ouvrier&nbsp;: «&nbsp;Il est en bleu.&nbsp;»</p>
+          <p>Sur l'étagère de l'entrée, il y a une vraie lampe, en métal cabossé, avec un crochet et une plaque de laiton&nbsp;: numéro 4127. C'était celle du père de Lucienne, sa grand-mère. Il a été mineur au fond pendant trente ans. Lucienne la lui a confiée.</p>
           <p>Marie la regarde en passant. Elle repense à ce que sa grand-mère lui disait souvent&nbsp;:</p>
           <p>— Ton arrière-grand-père rendait sa lampe tous les soirs. On comptait les lampes pour savoir qui était remonté. Avant, ces matricules servaient à compter les vivants. Mais aujourd'hui, ils servent à compter les surprises.</p>
           <h4>2. La mission</h4>
           <p>À 7 h 05, le téléphone sonne doucement. Une notification.</p>
-          <p><em>MISSION 278. Secteur&nbsp;: Anzin. Objectif&nbsp;: produire une interaction non scénarisée avec un objet de l'espace public. Durée minimale&nbsp;: 12 minutes. Données demandées&nbsp;: vidéo, mains, trajet, voix. Récompense&nbsp;: 18 points. Refus autorisé&nbsp;: oui. Conséquence du refus&nbsp;: réduction du complément logement.</em></p>
-          <p>Marie ouvre la carte. Autrefois, une carte montrait des rues. Celle-ci montre du vide. Le centre de Valenciennes est gris foncé&nbsp;: zone saturée, valeur nulle. La Place d'Armes a été filmée tant de fois que personne n'est plus payé pour y marcher. Plus on va vers le nord-ouest, plus c'est vert&nbsp;: Anzin, ses petites rues, ses terrils. Zone peu documentée. Une ligne bleue de six kilomètres. Les frais de transport ne sont pas remboursés.</p>
+          <p><em>MISSION 278. Secteur&nbsp;: Anzin. Objectif&nbsp;: produire une interaction non scénarisée avec un objet de l'espace public. Durée minimale&nbsp;: 12 secondes. Données demandées&nbsp;: vidéo, mains, trajet, voix. Récompense&nbsp;: 18 points. Refus autorisé&nbsp;: oui. Conséquence du refus&nbsp;: réduction du complément logement.</em></p>
+          <p>Marie ouvre la carte. Autrefois, une carte montrait des rues. Celle-ci montre du vide. Le centre de Valenciennes est gris foncé&nbsp;: zone saturée, valeur nulle. La Place d'Armes a été filmée tant de fois que personne n'est plus payé pour y marcher. Plus on va vers le nord-ouest, plus c'est rose&nbsp;: Anzin, ses petites rues, ses terrils. Zone peu documentée. Un trajet en pointillés&nbsp;: six kilomètres. Les frais de transport ne sont pas remboursés.</p>
           <p>Elle part à pied.</p>
           <h4>3. Le pain noir</h4>
           <p>Elle passe d'abord à la boulangerie de Mme Haddad. Sur la vitrine, un autocollant&nbsp;: un rond noir. Commerce opaque. Au moment d'entrer, le gilet vibre.</p>
@@ -975,6 +983,7 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
           <p>Sur le chemin du canal, la voix dit&nbsp;:</p>
           <p>— Votre rythme de marche est très régulier. Suggestion&nbsp;: changez de vitesse.</p>
           <p>Marie essaie. Elle accélère, ralentit, fait un petit saut. Elle se sent ridicule. Elle ne sait plus marcher. Elle se rappelle qu'enfant, elle sautait dans les flaques, et que personne ne lui demandait de surprendre qui que ce soit.</p>
+          <p>Pour plaire à la machine, elle fait des détours, change de rue, revient sur ses pas. Les six kilomètres lui prennent toute la matinée.</p>
           <p>Le long de l'Escaut, les terrils sont couverts d'arbres. Elle croise Ahmed, un voisin, assis sur un banc, sans gilet. Il regarde l'eau.</p>
           <p>— Pas de mission&nbsp;?</p>
           <p>— Plus de mission. Ma jauge est à trois pour cent.</p>
@@ -997,20 +1006,22 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
           <p>Le gilet vibre.</p>
           <p><em>Mission 278&nbsp;: validée. Objet de l'espace public&nbsp;: flaque.</em></p>
           <p>Puis, quelques secondes plus tard, la voix du gilet&nbsp;:</p>
-          <p>— Votre dernière activité a été reproduite par 2&nbsp;304 contributeurs. Merci de votre participation à l'enrichissement des expériences humaines.</p>
+          <p>— Geste rare détecté. Analyse en cours. Merci de votre participation à l'enrichissement des expériences humaines.</p>
           <p>Marie reste là, les pieds dans l'eau. Elle ne comprend pas tout de suite.</p>
           <h4>6. Le noir qui parle</h4>
-          <p>Le soir, dans le tram, Marie consulte son bilan de la journée.</p>
-          <p>Son saut dans la flaque a été enregistré, analysé et partagé. Des milliers de contributeurs ont déjà reproduit le même geste, dans d'autres rues, devant d'autres flaques. Son rire, lui aussi, est devenu un modèle d'expression spontanée. Elle le reconnaît dans une petite vidéo d'exemple, sans visage, sans nom&nbsp;: juste un rire.</p>
+          <p>Le soir, Marie rentre en tram. Dehors, il fait déjà nuit. Dans le noir, seule la voix du gilet parle encore&nbsp;:</p>
+          <p>— Votre dernière activité a été reproduite par 2&nbsp;304 contributeurs. Merci de votre participation à l'enrichissement des expériences humaines.</p>
+          <p>Marie ouvre son bilan de la journée. Son saut dans la flaque a été enregistré, analysé, puis proposé à d'autres contributeurs dès l'après-midi. Des milliers de personnes ont refait le même geste, dans d'autres rues, devant d'autres flaques. Son rire, lui aussi, est devenu un modèle d'expression spontanée. Elle le reconnaît dans une petite vidéo d'exemple, sans visage, sans nom&nbsp;: juste un rire.</p>
           <p>Elle regarde défiler les statistiques. Ce qui, quelques heures plus tôt, lui appartenait n'est déjà plus à elle.</p>
           <p>Elle avait sauté dans une flaque pour le plaisir. Demain, ce sera une consigne.</p>
           <p>Le téléphone vibre.</p>
           <p><em>Bravo, Marie. Récompense exceptionnelle&nbsp;: +40 points.</em></p>
           <p>Elle ne sait pas si elle doit rire ou pleurer. Elle ne fait ni l'un ni l'autre. Elle a peur, maintenant, que son rire ne lui appartienne plus non plus.</p>
           <h4>7. Les deux lampes</h4>
-          <p>De retour chez elle, Marie prend la vieille lampe sur l'étagère. Elle la pose sur la table de la cuisine, à côté de son éclairage connecté, à côté de l'œil de verre. L'une a un numéro de laiton, l'autre aussi. L'une comptait les vivants. L'autre compte les surprises.</p>
+          <p>De retour chez elle, Marie décroche la lampe-œil de son gilet et la pose sur la table de la cuisine. Puis elle prend la vieille lampe sur l'étagère et la pose juste à côté. L'une a un numéro de laiton, l'autre aussi. L'une comptait les vivants. L'autre compte les surprises.</p>
           <p>Elle tourne la molette. Une petite lumière jaune éclaire la cuisine. Pas de capteur, pas de caméra, pas de notification. Juste une lampe qui éclaire.</p>
           <p>Elle s'assoit quelques instants dans cette lumière. Pour la première fois de la journée, elle n'a rien à montrer, rien à produire, rien à partager.</p>
+          <p>Sur la chaise, le gilet gris attend demain. Son regard s'arrête sur le gros bouton HORS CORPUS.</p>
           <p>Elle se demande, tout bas&nbsp;:</p>
           <p>— Et si, demain, je gardais quelque chose pour moi&nbsp;?</p>
           <p>À 21 heures, le téléphone vibre une dernière fois.</p>
@@ -1030,19 +1041,19 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
     <dl class="lexique">
       <div class="term"><dt>La Compagnie du Réel</dt><dd>L'entreprise qui achète le réel. Elle paie les habitants pour récolter leurs gestes et entraîner ses intelligences artificielles.</dd></div>
       <div class="term"><dt>LA VEINE</dt><dd>L'application des contributeurs. On y reçoit ses missions, on voit ses gains, sa jauge, ses pénalités et la carte des zones à filmer.</dd></div>
-      <div class="term"><dt>Le gilet Corpus</dt><dd>Une caméra sur le côté, des bracelets et des capteurs aux bras, aux coudes, aux genoux et sur la tête. Il enregistre chaque mouvement.</dd></div>
-      <div class="term"><dt>Le revenu de contribution</dt><dd><span class="big">930&nbsp;€</span>par mois, si l'on fait assez de points. Sinon, la somme baisse un peu chaque semaine, sans bruit — par exemple, −14,80&nbsp;€.</dd></div>
+      <div class="term"><dt>Le gilet Corpus</dt><dd>La lampe-œil, une caméra fixée sur le côté. Une barre de lumière sur la poitrine. Des bracelets et des capteurs aux bras, aux coudes, aux jambes, aux genoux et sur la tête. Il enregistre chaque mouvement.</dd></div>
+      <div class="term"><dt>Le revenu de contribution</dt><dd><span class="big">930&nbsp;€</span>par mois, si l'on gagne assez de points en faisant des missions. Sinon, la somme baisse un peu chaque semaine, sans bruit — par exemple, −14,80&nbsp;€. Dans les zones peu filmées, chaque heure de captation rapporte en plus une prime en euros.</dd></div>
       <div class="term"><dt>La demi-vie de l'originalité</dt><dd>Une jauge qui mesure la rareté de vos gestes. Plus un geste a déjà été filmé, moins il vaut. Ahmed est descendu à 3&nbsp;%.</dd></div>
       <div class="term"><dt>Le bouton HORS CORPUS</dt><dd>Un gros bouton de machine sur le gilet. Il coupe la captation. C'est la seule façon de reprendre son corps… pour un moment.</dd></div>
     </dl>
 
     <div style="margin-top:clamp(2.5rem,6vw,4.5rem)">
       <h3 id="carte">La carte des vides</h3>
-      <p>Sur la carte de LA VEINE, les rues n'ont plus de noms. Elles ont une valeur. Là où tout a déjà été filmé, on ne gagne plus rien. Il faut aller là où personne n'a encore regardé.</p>
+      <p>Sur la carte de LA VEINE, les rues n'ont plus de noms. Elles ont une valeur&nbsp;: la prime, en euros par heure, que l'on gagne en plus de son revenu si l'on vient y filmer sa vie. Là où tout a déjà été filmé, on ne gagne plus rien. Il faut aller là où personne n'a encore regardé.</p>
       <div class="carte">
         <figure class="map" style="margin:0">
           <svg viewBox="0 0 520 430" role="img" aria-labelledby="map-t">
-            <title id="map-t">Carte officielle schématique du Valenciennois en 2041, par la Compagnie du Réel. Au nord-ouest, la forêt et le chevalement d'Arenberg ; au milieu, Anzin et son école ; au sud-est, le centre de Valenciennes, saturé. Une ligne pointillée de 6 kilomètres relie le centre au chevalement.</title>
+            <title id="map-t">Carte officielle schématique du Valenciennois en 2041, par la Compagnie du Réel. Au nord-ouest, la forêt et le chevalement d'Arenberg ; au milieu, Anzin et son école ; au sud-est, le centre de Valenciennes, saturé. L'Escaut traverse la carte du sud-ouest au nord-est. Une ligne pointillée de 6 kilomètres, le trajet de la mission de Marie, relie le centre à l'école d'Anzin.</title>
             <defs>
               <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--grey)" opacity=".35"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--soft)" stroke-width="3" opacity=".6"/></pattern>
             </defs>
@@ -1052,8 +1063,8 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
             <path d="M24 40 C70 14 180 18 250 40 C290 54 300 100 270 140 C240 182 170 200 110 190 C56 182 14 150 16 100 C17 72 10 52 24 40Z" fill="var(--accent)" opacity=".42"/>
             <g fill="var(--accent)" opacity=".55"><circle cx="70" cy="70" r="7"/><circle cx="95" cy="58" r="6"/><circle cx="130" cy="80" r="7"/><circle cx="60" cy="120" r="6"/><circle cx="160" cy="60" r="6"/><circle cx="230" cy="80" r="7"/><circle cx="110" cy="150" r="6"/><circle cx="240" cy="120" r="6"/></g>
             <!-- Escaut -->
-            <path d="M520 400 C470 380 455 340 420 300 C385 262 360 240 330 205 C300 170 305 120 330 70 C345 40 340 18 330 0" fill="none" stroke="#8fb0d6" stroke-width="9" stroke-linecap="round"/>
-            <text x="338" y="118" font-family="Karla, sans-serif" font-size="14" font-style="italic" fill="#5f7fa6" transform="rotate(-70 338 118)">l'Escaut</text>
+            <path d="M235 430 C275 390 335 330 368 290 C400 250 440 180 470 145 C490 122 505 110 520 102" fill="none" stroke="#8fb0d6" stroke-width="9" stroke-linecap="round"/>
+            <text x="452" y="216" font-family="Karla, sans-serif" font-size="14" font-style="italic" fill="#5f7fa6" transform="rotate(-60 452 216)">l'Escaut</text>
             <!-- Anzin -->
             <path d="M250 190 C290 170 360 180 380 215 C400 250 370 285 320 285 C270 286 236 262 236 230 C236 212 240 198 250 190Z" fill="var(--accent)" opacity=".22"/>
             <circle cx="282" cy="236" r="26" fill="none" stroke="var(--plum)" stroke-width="2" stroke-dasharray="5 4"/>
@@ -1065,7 +1076,7 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
             <g fill="var(--ink)"><circle cx="468" cy="318" r="5"/><circle cx="405" cy="375" r="5"/><circle cx="320" cy="262" r="5"/></g>
             <g fill="none" stroke="var(--ink)" stroke-width="1.5"><circle cx="468" cy="318" r="8.5"/><circle cx="405" cy="375" r="8.5"/><circle cx="320" cy="262" r="8.5"/></g>
             <!-- trajet -->
-            <path d="M432 345 C400 320 350 300 310 270 C270 240 230 200 196 156" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <path d="M432 345 C410 312 372 270 332 252 C320 247 312 245 306 244" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
             <!-- chevalement -->
             <circle cx="190" cy="148" r="22" fill="var(--ink)"/>
             <g stroke="var(--paper)" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M180 162 L188 134 L196 162 M183 152 h12 M185 143 h8"/><circle cx="188" cy="133" r="3.5"/></g>
@@ -1114,9 +1125,9 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
       <h2 id="p-t">Le paradoxe de l'originalité</h2>
       <p class="lead">Dans ce monde, on vous paie pour être imprévisible. Mais chaque surprise enregistrée apprend à la machine à vous imiter.</p>
       <p>Faites un geste. Puis refaites-le. Regardez ce qu'il vaut la deuxième fois. C'est la «&nbsp;demi-vie&nbsp;»&nbsp;: à chaque répétition, un geste perd la moitié de sa valeur.</p>
-      <p>Et quand vous en avez assez, appuyez sur le bouton. Vous reproduirez le geste de Marie à la fin de l'histoire.</p>
+      <p>Et quand vous en avez assez, appuyez sur le bouton HORS CORPUS. À la fin de l'histoire, Marie n'ose pas encore le faire. Ici, comme dans le jeu, c'est vous qui choisissez.</p>
     </div>
-    <div class="lab" aria-labelledby="lab-t">
+    <div class="lab" role="group" aria-labelledby="lab-t">
       <div class="lab-top"><span id="lab-t">Gilet Corpus n°&nbsp;0873</span><span class="rec" id="rec"><i aria-hidden="true"></i><span id="rec-t">Captation en cours</span></span></div>
       <div class="gestes" id="gestes"></div>
       <div class="meter"><div class="lbl"><span>Vos points</span><span id="pts-v">0</span></div><div class="track"><div class="fill" id="pts"></div></div></div>
@@ -1143,7 +1154,7 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
       <article>
         <span class="plaque">0873</span>
         <h3>La lampe-œil</h3>
-        <p>Les mineurs portaient leur lampe sur leur casque. En 2041, on garde la même idée, mais la lampe-œil est intégrée au gilet. Elle ne sert plus à voir mais à être vue. Le matricule en laiton est resté. On ne compte plus les vivants&nbsp;: on compte les surprises. Dans le jeu, elle a même un nom&nbsp;: le Lampiste.</p>
+        <p>Le mineur emportait sa lampe au fond pour y voir clair. En 2041, la lampe-œil est fixée au gilet. Elle ne sert plus à voir, mais à être vue. Le matricule en laiton est resté. On ne compte plus les vivants&nbsp;: on compte les surprises. Dans le jeu, elle a même un nom&nbsp;: le Lampiste.</p>
         <p>En 2041, la grève change de forme&nbsp;: on refait mille fois le même geste pour que les données ne valent plus rien, puis on éteint tout.</p>
       </article>
     </div>
@@ -1154,7 +1165,7 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
   <div class="wrap">
     <p class="hand">Rendre le futur concret</p>
     <h2 id="o-t">Les objets du projet</h2>
-    <p class="lead">Un projet de design fiction se comprend aussi par ses objets. Pour rendre ce monde tangible, j'ai fabriqué les siens.</p>
+    <p class="lead">Un projet de design fiction se comprend aussi par ses objets. Pour rendre ce monde tangible, j'ai fabriqué ses objets.</p>
     <div class="objets">
       <article class="obj">
         <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="62" y="108" width="76" height="14" rx="2" fill="#c9a27a"/><circle cx="100" cy="68" r="44" fill="#d9b48a" stroke="#8a6a44" stroke-width="2" stroke-dasharray="5 3"/><circle cx="100" cy="68" r="22" fill="#fff"/><circle cx="104" cy="70" r="10" fill="var(--accent)"/><circle cx="104" cy="70" r="4" fill="#1d1218"/></svg>
@@ -1173,7 +1184,7 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
         <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M70 22 q30 -12 60 0 l14 30 -10 6 v70 h-68 v-70 l-10 -6z" fill="#8c8088"/><rect x="84" y="74" width="32" height="6" rx="3" fill="#7cd992"/><rect x="92" y="90" width="16" height="10" rx="1" fill="#d9b25a"/><circle cx="140" cy="46" r="7" fill="#2a1820"/><g fill="var(--accent)"><circle cx="58" cy="66" r="5"/><circle cx="142" cy="66" r="5"/><circle cx="80" cy="130" r="5"/><circle cx="120" cy="130" r="5"/><circle cx="100" cy="14" r="5"/></g></svg>
         <span class="tag">Dispositif</span>
         <h3>Le gilet Corpus</h3>
-        <p>Une caméra sur le côté, une barre de lumière sur la poitrine, des capteurs aux bras, aux coudes, aux jambes, aux genoux et sur la tête. La surveillance ne passe plus par l'écran&nbsp;: elle colle au corps.</p>
+        <p>La lampe-œil fixée sur le côté, une barre de lumière sur la poitrine, des bracelets et des capteurs aux bras, aux coudes, aux jambes, aux genoux et sur la tête, sans oublier le bouton HORS CORPUS. La surveillance ne passe plus par l'écran&nbsp;: elle colle au corps.</p>
       </article>
       <article class="obj">
         <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="48" y="16" width="62" height="118" rx="2" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><circle cx="79" cy="56" r="18" fill="var(--accent)" opacity=".7"/><rect x="58" y="86" width="42" height="6" fill="var(--ink)"/><rect x="58" y="98" width="30" height="4" fill="var(--line)"/><rect x="104" y="40" width="70" height="90" rx="2" fill="var(--paper)" stroke="var(--line)" stroke-width="2" transform="rotate(6 139 85)"/><path d="M114 60 q20 10 46 -4 M118 90 q24 -8 44 10" stroke="var(--plum)" stroke-width="3" fill="none" transform="rotate(6 139 85)"/><circle cx="150" cy="100" r="6" fill="var(--ink)" transform="rotate(6 139 85)"/></svg>
@@ -1190,9 +1201,8 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
   <div class="wrap">
     <p class="hand" style="color:var(--brass-bg)">La fin du site, le début du jeu</p>
     <h2 id="j-t">À votre tour, enfilez le gilet</h2>
-    <p class="lead">Dans le cadre de ce projet, j'ai conçu une expérience de réalité virtuelle sous Unity&nbsp;: <strong>Un jeudi d'octobre 2041</strong>. Vous y êtes Marie, matricule 0873, le temps d'une autre journée. Pas besoin de casque&nbsp;: le jeu se joue directement sur votre écran.</p>
+    <p class="lead">Dans le cadre de ce projet, j'ai conçu une expérience de réalité virtuelle sous Unity&nbsp;: <strong>Un jeudi d'octobre 2041</strong>. Vous y êtes Marie, matricule 0873, et vous vivez une autre version de sa journée. Pas besoin de casque&nbsp;: le jeu se joue directement sur votre écran.</p>
 
-    <!-- JEU : colle le lien du jeu en ligne dans GAME_URL, tout en bas du fichier (dans le script). -->
     <div class="game-wrap" id="game-wrap">
     <div class="game" id="game">
       <div class="poster" id="game-poster">
@@ -1207,9 +1217,9 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
       </div>
     </div>
     <div class="game-bar">
-      <span id="game-note">Si le jeu ne s'affiche pas ici, ouvrez-le dans un nouvel onglet.</span>
+      <span id="game-note">Si le jeu ne s'affiche pas ici, ouvrez-le dans un nouvel onglet. Sur téléphone, tournez l'écran ou passez en plein écran.</span>
       <div class="ctrl" id="game-ctrl" hidden>
-        <button type="button" id="game-pause" aria-pressed="false">❚❚&nbsp;Pause</button>
+        <button type="button" id="game-pause" aria-pressed="false">❚❚&nbsp;Masquer le jeu</button>
         <button type="button" id="game-full">Plein écran</button>
         <button type="button" id="game-stop">■&nbsp;Arrêter le jeu</button>
       </div>
@@ -1224,32 +1234,32 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
       <div>
         <h4>Ce que vous choisissez</h4>
         <ul>
-          <li>Regarder autour de vous, à votre rythme...</li>
+          <li>Regarder autour de vous, à votre rythme.</li>
           <li>Répondre aux questions du Lampiste.</li>
-          <li>Appuyer, ou non, sur le bouton HORS CORPUS...</li>
+          <li>Appuyer, ou non, sur le bouton HORS CORPUS.</li>
         </ul>
       </div>
       <div>
         <h4>Ce qui vous échappe</h4>
         <ul>
-          <li>Le déroulé de la journée&nbsp;: les lieux, les rencontres, l'ordre des scènes. Mais possible évolution une fois que je sais comment le faire</li>
+          <li>Le déroulé de la journée&nbsp;: les lieux, les rencontres, l'ordre des scènes.</li>
           <li>Le regard du Lampiste. Il vous suit partout et commente tout.</li>
-          <li>Ce que la Compagnie fait de vos gestes. Même votre refus a un prix...</li>
+          <li>Ce que la Compagnie fait de vos gestes. Même votre refus a un prix…</li>
         </ul>
       </div>
     </div>
     <p style="margin-top:1.4rem">Dans le jeu, le Lampiste est matérialisé&nbsp;: on le voit, intégré au gilet de Marie. Il donne un visage à l'IA et nourrit le sentiment d'être suivie, accompagnée et surveillée.</p>
 
-    <h3 style="margin-top:2.5rem">La nouvelle et le jeu&nbsp;: deux journées différentes</h3>
+    <h3 style="margin-top:2.5rem">La nouvelle et le jeu&nbsp;: deux versions de la même journée</h3>
     <ul class="diff">
       <li class="h"><span class="k">&nbsp;</span><span class="a">Dans la nouvelle</span><span class="b">Dans le jeu</span></li>
-      <li><span class="k">La lampe</span><span class="a">Une voix calme, à qui on ne répond jamais.</span><span class="b">Le Lampiste parle, pose des questions et doute&nbsp;</span></li>
-      <li><span class="k">La mission</span><span class="a">Mission Arenberg, 18 points.</span><span class="b">Surprendre, 1,90&nbsp;€. Plus 30 centimes pour une hésitation.</span></li>
+      <li><span class="k">La lampe</span><span class="a">Une voix calme, à qui on ne répond jamais.</span><span class="b">Le Lampiste parle, pose des questions et doute.</span></li>
+      <li><span class="k">La mission</span><span class="a">Mission 278 à Anzin&nbsp;: 18 points.</span><span class="b">Mission «&nbsp;Surprendre&nbsp;»&nbsp;: 1,90&nbsp;€, plus 30 centimes pour une hésitation.</span></li>
       <li><span class="k">Ahmed</span><span class="a">Un voisin assis sur un banc, jauge à 3&nbsp;%.</span><span class="b">L'ancien chauffeur de la ligne 1.</span></li>
-      <li><span class="k">Près de l'école</span><span class="a">Les «&nbsp;gris&nbsp;» se reposent sur les bancs.</span><span class="b">La loi interdit de filmer à coté des écoles (on ne films pas les enfants).</span></li>
+      <li><span class="k">Près de l'école</span><span class="a">Les «&nbsp;gris&nbsp;» se reposent sur les bancs. Une loi est encore en discussion.</span><span class="b">La loi interdit déjà de filmer près des écoles&nbsp;: on ne filme pas les enfants.</span></li>
       <li><span class="k">La mémoire</span><span class="a">Lucienne et la vraie lampe n°&nbsp;4127.</span><span class="b">Marcel, une vieille voix sur cassette, raconte le jeton et la lampe.</span></li>
-      <li><span class="k">La grève</span><span class="b">Le soir</span></li>
-      <li><span class="k">Le prix du refus</span></li>
+      <li><span class="k">La grève</span><span class="a">Pas de grève&nbsp;: le soir, Marie rentre seule et allume la vieille lampe.</span><span class="b">Le soir, Nadia lance un rassemblement au chevalement d'Arenberg&nbsp;: on refait mille fois le même geste, puis on éteint tout.</span></li>
+      <li><span class="k">Le prix du refus</span><span class="a">Refuser une mission fait baisser le complément logement.</span><span class="b">Appuyer sur HORS CORPUS coupe la captation… mais la Compagnie enregistre aussi ce refus.</span></li>
     </ul>
 
     <div class="jeu-grid">
@@ -1293,7 +1303,7 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
       <li><div><b>Une question de départ</b><span>Et si l'IA avait tellement besoin de données humaines que notre quotidien devenait une ressource économique&nbsp;?</span></div></li>
       <li><div><b>La recherche</b><span>Je me suis appuyée sur des projets de design fiction consacrés à l'IA, sur l'histoire de la mine — lampisterie, grève d'Anzin, Arenberg — et sur des œuvres de réalité virtuelle. Toutes les sources sont dans les références, plus bas.</span></div></li>
       <li><div><b>Construire le monde</b><span>Inventer ses règles&nbsp;: la Compagnie du Réel, le revenu de contribution, la jauge de demi-vie de l'originalité, les zones saturées et interdites.</span></div></li>
-      <li><div><b>Écrire le récit</b><span>La nouvelle HORS CORPUS&nbsp;: une journée de Marie, ses rencontres, la grève et le paradoxe final.</span></div></li>
+      <li><div><b>Écrire le récit</b><span>La nouvelle HORS CORPUS&nbsp;: une journée de Marie, ses rencontres, le saut dans la flaque et le paradoxe final. La grève, elle, n'apparaît que dans le jeu.</span></div></li>
       <li><div><b>Matérialiser</b><span>La maquette en carton de la lampe-œil, le gilet Corpus, l'application LA VEINE et la carte officielle du Valenciennois.</span></div></li>
       <li><div><b>Faire vivre l'expérience</b><span>Un projet de réalité virtuelle sous Unity, avec un script, des voix humaines, une voix d'IA pour le Lampiste et des sous-titres.</span></div></li>
       <li><div><b>Transmettre</b><span>Ce site, pour présenter le projet, sa recherche et ses résultats à la promotion suivante.</span></div></li>
@@ -1303,7 +1313,7 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
     <div class="results">
       <div class="res"><span class="tag">Terminé</span><b>La nouvelle</b><span>Un récit en sept moments, à lire en entier.</span><a href="#histoire">Lire l'histoire</a></div>
       <div class="res"><span class="tag">Terminé</span><b>L'application LA VEINE</b><span>L'interface des contributeurs, avec ses missions et sa jauge.</span><a href="https://aichaboye.github.io/La-Veine/" target="_blank" rel="noopener">Ouvrir LA VEINE ↗</a></div>
-      <div class="res"><span class="tag">Terminé (amélioration souhaiter)</span><b>Le jeu en réalité virtuelle</b><span>Un jeudi d'octobre 2041, jouable en ligne, sans casque.</span><a href="#jeu">Jouer</a></div>
+      <div class="res"><span class="tag">Terminé (améliorations prévues)</span><b>Le jeu en réalité virtuelle</b><span>Un jeudi d'octobre 2041, jouable en ligne, sans casque.</span><a href="#jeu">Jouer</a></div>
       <div class="res"><span class="tag">Terminé</span><b>Les objets</b><span>La maquette de la lampe-œil, le gilet Corpus et la carte officielle.</span><a href="#objets">Voir les objets</a></div>
       <div class="res"><span class="tag todo">À venir</span><b>L'affiche</b><span>La publicité de la Compagnie du Réel&nbsp;: «&nbsp;Parce que vous êtes unique. … Encore un peu.&nbsp;»</span></div>
     </div>
@@ -1324,7 +1334,7 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
         <article class="ref">
           <p class="meta">Design fiction · Studio Design Friction et Stereolux (Laboratoire Arts &amp; Technologies), Nantes · 2017-2018</p>
           <h3>utop/dystop(IA)</h3>
-          <p>Une série de scénarios de design fiction qui imaginent l'intelligence artificielle dans la vie de tous les jours, pour en débattre les enjeux économiques, sociaux et culturels. Le projet a donné lieu à un livre numérique, une vidéo et des modèles pour écrire ses propres scénarios.</p>
+          <p>Une série de scénarios de design fiction qui imaginent l'intelligence artificielle dans la vie de tous les jours, pour débattre de ses enjeux économiques, sociaux et culturels. Le projet a donné lieu à un livre numérique, une vidéo et des modèles pour écrire ses propres scénarios.</p>
           <p class="why">ce que j'en retiens&nbsp;: parler de l'IA à l'échelle du quotidien, avec des objets et des récits qui ouvrent le débat</p>
           <a href="http://design-friction.com/utopdystopia/" target="_blank" rel="noopener">Voir le projet ↗</a>
         </article>
@@ -1359,14 +1369,14 @@ Elle s'assoit quelques instants dans cette lumière. Pour la première fois de l
           <p class="meta">Pratique minière · XIX<sup>e</sup>-XX<sup>e</sup> siècles</p>
           <h3>La lampisterie et le jeton</h3>
           <p>Avant de descendre, chaque mineur échangeait un jeton portant son numéro contre sa lampe. Le soir, il la rendait et reprenait son jeton. On savait ainsi qui était au fond et qui était remonté.</p>
-          <p class="why">dans le projet&nbsp;: la lampe-œil, le matricule 0873, le nom du Lampiste et le geste «&nbsp;main sur le cœur, comme le jeton&nbsp;»</p>
+          <p class="why">dans le projet&nbsp;: la lampe-œil, le matricule 0873, le nom du Lampiste et, dans le jeu, le geste «&nbsp;main sur le cœur, comme le jeton&nbsp;»</p>
         </article>
         <article class="ref">
           <p class="meta">Événement historique · février à avril 1884</p>
           <h3>La grève des mineurs d'Anzin</h3>
           <p>Une grève de 56 jours contre la Compagnie des mines d'Anzin. Émile Basly, qui avait fondé le syndicat des mineurs en 1883, en est une figure. La compagnie ne cède pas, mais la même année, la loi Waldeck-Rousseau autorise les syndicats.</p>
-          <p class="why">dans le projet&nbsp;: la Basly dans la nouvelle, Nadia et ses «&nbsp;cinquante-six jours&nbsp;» dans le jeu</p>
-          <a href="https://en.wikipedia.org/wiki/Anzin_miners%27_strike" target="_blank" rel="noopener">En savoir plus ↗</a>
+          <p class="why">dans le projet&nbsp;: la grève du jeu, où Nadia rappelle les «&nbsp;cinquante-six jours&nbsp;» de 1884</p>
+          <a href="https://en.wikipedia.org/wiki/Anzin_miners%27_strike" hreflang="en" target="_blank" rel="noopener">En savoir plus (en anglais) ↗</a>
         </article>
         <article class="ref">
           <p class="meta">Roman · Émile Zola · 1885</p>
@@ -1481,14 +1491,16 @@ const carnet=document.getElementById('carnet');
 const pages=[...carnet.querySelectorAll('.page')];
 const clock=[...document.querySelectorAll('#clock button')];
 let cur=0;
-function go(i){cur=Math.max(0,Math.min(pages.length-1,i));carnet.scrollTo({left:pages[cur].offsetLeft-carnet.offsetLeft,behavior:'smooth'});mark(cur)}
+function calm(){return root.dataset.motion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches}
+function base(){return pages[0].offsetLeft}
+function go(i){cur=Math.max(0,Math.min(pages.length-1,i));carnet.scrollTo({left:pages[cur].offsetLeft-base(),behavior:calm()?'auto':'smooth'});mark(cur)}
 function mark(i){clock.forEach((b,j)=>b.setAttribute('aria-current',j===i))}
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 document.getElementById('next').addEventListener('click',()=>go(cur+1));
 clock.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
 carnet.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 let st;
-carnet.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const x=carnet.scrollLeft;let best=0,d=1e9;pages.forEach((p,j)=>{const dd=Math.abs(p.offsetLeft-carnet.offsetLeft-x);if(dd<d){d=dd;best=j}});cur=best;mark(cur)},90)});
+carnet.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const x=carnet.scrollLeft;let best=0,d=1e9;pages.forEach((p,j)=>{const dd=Math.abs(p.offsetLeft-base()-x);if(dd<d){d=dd;best=j}});cur=best;mark(cur)},90)});
 
 /* œil qui suit */
 const iris=document.getElementById('iris');
@@ -1503,21 +1515,23 @@ window.addEventListener('pointermove',e=>{
 
 /* paradoxe */
 const gestes=[
-  {n:'Marcher sur la Place d’Armes',v:2},
+  {n:'Marcher sur la Place d’Armes',v:0},
   {n:'Sauter dans une flaque',v:24},
   {n:'Ouvrir et fermer une porte',v:16},
-  {n:'Dessiner un escargot à la craie',v:30}
+  {n:'Dessiner à la craie sur le trottoir',v:30}
 ];
 gestes.forEach(g=>{g.v0=g.v;g.k=0});
 let pts=0,on=true;
 const box=document.getElementById('gestes'),log=document.getElementById('log');
 const rec=document.getElementById('rec'),recT=document.getElementById('rec-t'),hc=document.getElementById('hc');
 let ml=0;
-function fmt(v){return v<1?'presque rien':Math.round(v)+' pts'}
+function pv(v){return v<1?0:Math.round(v)}          /* points réellement gagnés */
+function pt(n){return n+(n>1?' pts':' pt')}          /* 1 pt, 2 pts */
+function fmt(g){return g.v0===0?'0 pt · zone saturée':(pv(g.v)?pt(pv(g.v)):'presque rien')}
 function draw(){
-  box.innerHTML=gestes.map((g,i)=>'<button type="button" data-i="'+i+'"'+(on?'':' disabled')+'>'+g.n+'<span>vaut '+fmt(g.v)+'</span></button>').join('');
+  box.innerHTML=gestes.map((g,i)=>'<button type="button" data-i="'+i+'"'+(on?'':' disabled')+'>'+g.n+'<span>vaut '+fmt(g)+'</span></button>').join('');
   document.getElementById('pts').style.width=Math.min(100,pts/3)+'%';
-  document.getElementById('pts-v').textContent=pts+' pts';
+  document.getElementById('pts-v').textContent=pt(pts);
   document.getElementById('ml').style.width=ml+'%';
   document.getElementById('ml-v').textContent=ml+' %';
   rec.classList.toggle('off',!on);
@@ -1527,11 +1541,20 @@ function draw(){
 function learned(){const k=gestes.reduce((s,g)=>s+g.k,0);return Math.min(100,Math.round(k*7))}
 box.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!on)return;
-  const g=gestes[+b.dataset.i];const gain=Math.round(g.v);
+  const g=gestes[+b.dataset.i];
+  if(g.v0===0){
+    g.k++;ml=Math.max(ml,learned());
+    log.textContent=g.n+' : 0 pt. Zone saturée : la machine a déjà vu ce geste des milliers de fois.';
+    draw();return;
+  }
+  const gain=pv(g.v);
   pts+=gain;g.k++;g.v=g.v/2;ml=Math.max(ml,learned());
+  const next=pv(g.v)?pt(pv(g.v)):'presque rien';
   log.textContent=g.k===1
-    ?g.n+' : +'+gain+' pts. Geste enregistré. La prochaine fois, il vaudra '+fmt(g.v)+'.'
-    :g.n+', encore : +'+gain+' pts. Redondance détectée. Suggestion : changez de geste.';
+    ?g.n+' : +'+pt(gain)+'. Geste enregistré. La prochaine fois, il vaudra '+next+'.'
+    :(gain
+      ?g.n+', encore : +'+pt(gain)+'. Redondance détectée. Suggestion : changez de geste.'
+      :g.n+', encore : 0 pt. Ce geste ne vaut plus rien : la machine sait déjà le faire.');
   draw();
 });
 let t;
@@ -1561,24 +1584,24 @@ function setPause(on){
   frame.style.display=on?'none':'';
   if(on){
     pauseBox=document.createElement('div');pauseBox.className='paused';
-    pauseBox.innerHTML='<div><h3 style="color:#f9e2ea">Jeu en pause</h3><p>Vous reprendrez là où vous en étiez.</p><button class="btn main" type="button">▶&nbsp;Reprendre</button></div>';
+    pauseBox.innerHTML='<div><h3 style="color:#f9e2ea">Jeu masqué</h3><p>L’image est cachée, mais le jeu peut continuer en arrière-plan, le son aussi. Vous retrouverez la partie là où elle en est.</p><button class="btn main" type="button">▶&nbsp;Afficher le jeu</button></div>';
     pauseBox.querySelector('button').addEventListener('click',()=>setPause(false));
     game.append(pauseBox);pauseBox.querySelector('button').focus();
   }else if(pauseBox){pauseBox.remove();pauseBox=null;frame.focus()}
   pauseBtn.setAttribute('aria-pressed',on);
-  pauseBtn.innerHTML=on?'▶&nbsp;Reprendre':'❚❚&nbsp;Pause';
+  pauseBtn.innerHTML=on?'▶&nbsp;Afficher le jeu':'❚❚&nbsp;Masquer le jeu';
 }
 play.addEventListener('click',()=>{
   if(!GAME_URL)return;
   frame=document.createElement('iframe');
   frame.src=EMBED_URL||GAME_URL;frame.title='Jeu Un jeudi d’octobre 2041';frame.allow='fullscreen; autoplay; gamepad; xr-spatial-tracking';frame.allowFullscreen=true;
-  game.replaceChildren(frame);frame.focus();ctrl.hidden=false;
+  game.replaceChildren(frame);game.classList.add('is-playing');frame.focus();ctrl.hidden=false;
 });
 pauseBtn.addEventListener('click',()=>setPause(pauseBtn.getAttribute('aria-pressed')!=='true'));
 document.getElementById('game-stop').addEventListener('click',()=>{
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-  frame=null;pauseBox=null;setTimeout(()=>{},0);
-  game.replaceChildren(poster);ctrl.hidden=true;pauseBtn.setAttribute('aria-pressed','false');pauseBtn.innerHTML='❚❚&nbsp;Pause';play.focus();
+  frame=null;pauseBox=null;game.classList.remove('is-playing');
+  game.replaceChildren(poster);ctrl.hidden=true;pauseBtn.setAttribute('aria-pressed','false');pauseBtn.innerHTML='❚❚&nbsp;Masquer le jeu';play.focus();
 });
 document.getElementById('game-full').addEventListener('click',()=>{
   try{if(document.fullscreenElement)document.exitFullscreen();else (wrap.requestFullscreen||wrap.webkitRequestFullscreen).call(wrap)}catch(e){}
@@ -1613,7 +1636,7 @@ document.getElementById('game-full').addEventListener('click',()=>{
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
       setMenu(false);
       menuBtn.focus();
     }
